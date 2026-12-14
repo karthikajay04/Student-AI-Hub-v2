@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Top isometric mortarboard diamond -->
+  <path d="M32 6 L56 20 L32 34 L8 20 Z" fill="#171717" />
+  <!-- Orange isometric accent facet / tassel -->
+  <path d="M32 20 L38 16.5 L50 23.5 L50 30.5 Z" fill="#FF7A2F" />
+  <!-- Inner scholar chevron layer -->
+  <path d="M19.5 30.5 L32 37.8 L44.5 30.5 L44.5 37.8 L32 45.1 L19.5 37.8 Z" fill="#171717" />
+  <!-- Outer isometric base cradle -->
+  <path d="M8 34 L15.5 29.6 L15.5 40 L32 49.6 L48.5 40 L48.5 29.6 L56 34 L56 47.6 L32 61.5 L8 47.6 Z" fill="#171717" />
+</svg>

@@ -37,7 +37,7 @@ const ContactPage = () => {
 
   return (
     <div
-      className="min-h-screen w-full pt-24 pb-16 px-5 sm:px-8 text-[#171717]"
+      className="min-h-screen w-full pt-10 pb-16 px-5 sm:px-8 text-[#171717]"
       style={{
         fontFamily: "'Onest', 'IBM Plex Sans', sans-serif",
         background:

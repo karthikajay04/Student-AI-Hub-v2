@@ -30,7 +30,7 @@ const PILLARS = [
 export function WobbleCardDemo() {
   return (
     <div
-      className="min-h-screen w-full pt-24 pb-20 px-5 sm:px-8 lg:px-14 text-[#171717]"
+      className="min-h-screen w-full pt-10 pb-20 px-5 sm:px-8 lg:px-14 text-[#171717]"
       style={{
         fontFamily: "'Onest', 'IBM Plex Sans', sans-serif",
         background:

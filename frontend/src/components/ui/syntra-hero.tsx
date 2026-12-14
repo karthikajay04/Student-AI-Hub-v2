@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
 import type { CSSProperties, MouseEvent, PointerEvent as ReactPointerEvent, ReactElement, ReactNode, SVGProps } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { AnimatePresence, LazyMotion, animate, domAnimation, m, useInView, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react'
 import type { MotionValue } from 'motion/react'
 import {
@@ -455,14 +455,11 @@ const SyntraLeaves = ({ fill, fades = false, stroke }: SyntraLeavesProps) => {
 
 export const SyntraMark = (props: SVGProps<SVGSVGElement>) => {
   return (
-    <svg viewBox='-27 -27 54 54' aria-hidden {...props}>
-      <defs>
-        <linearGradient id='n3-mark' x1='0' y1='0' x2='1' y2='1'>
-          <stop offset='0' stopColor='#FF9A5C' />
-          <stop offset='1' stopColor='#FF7A2F' />
-        </linearGradient>
-      </defs>
-      <SyntraLeaves fill='url(#n3-mark)' fades />
+    <svg viewBox='0 0 64 64' fill='none' aria-hidden {...props}>
+      <path d='M32 6 L56 20 L32 34 L8 20 Z' fill='#171717' />
+      <path d='M32 20 L38 16.5 L50 23.5 L50 30.5 Z' fill='#FF7A2F' />
+      <path d='M19.5 30.5 L32 37.8 L44.5 30.5 L44.5 37.8 L32 45.1 L19.5 37.8 Z' fill='#171717' />
+      <path d='M8 34 L15.5 29.6 L15.5 40 L32 49.6 L48.5 40 L48.5 29.6 L56 34 L56 47.6 L32 61.5 L8 47.6 Z' fill='#171717' />
     </svg>
   )
 }
@@ -1958,12 +1955,13 @@ const Hero = () => (
   </section>
 )
 
-// ───── Navbar ─────
-const Navbar = () => {
+// ───── Navbar (exported so /, /tools, /about, /contact all share the exact same navbar) ─────
+export const SyntraNavbar = ({ standalone = false }: { standalone?: boolean }) => {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const wrapRef = useRef<HTMLDivElement>(null)
   const reduce = useReducedMotion()
+  const location = useLocation()
   const isLogin = useAuth((s: { isLogin: boolean }) => s.isLogin)
 
   useEffect(() => {
@@ -1988,25 +1986,48 @@ const Navbar = () => {
 
   return (
     <LazyMotion features={domAnimation}>
-      <header ref={wrapRef} className='n3-drop sticky top-0 z-50'>
-        <div className={cn('n3-nav-bar', (scrolled || open) && 'n3-nav-bar-scrolled')}>
-          <nav aria-label='Primary' className='n3-frame mx-auto flex h-18 max-w-360 items-center justify-between lg:h-24'>
-            <Link to='/' aria-label='Student AI Hub home' className='text-(color:--color-n3-ink) flex items-center gap-2.5'>
+      {standalone && <style>{BLOCK_CSS}</style>}
+      <header
+        ref={wrapRef}
+        className='n3-drop sticky top-0 z-50 w-full'
+        style={standalone ? { fontFamily: "'Onest', 'IBM Plex Sans', sans-serif" } : undefined}
+      >
+        <div
+          className={cn(
+            'n3-nav-bar',
+            (scrolled || open || standalone) && 'n3-nav-bar-scrolled'
+          )}
+        >
+          <nav
+            aria-label='Primary'
+            className='mx-auto flex h-18 max-w-360 items-center justify-between px-5 sm:px-8 lg:h-20 lg:px-14'
+          >
+            <Link to='/' aria-label='Student AI Hub home' className='text-[#171717] flex items-center gap-2.5'>
               <SyntraMark className='size-9' />
               <span className='text-[22px] font-medium tracking-[-0.04em] sm:text-[25px]'>student ai hub</span>
             </Link>
 
             <ul className='hidden items-center gap-9 lg:flex'>
-              {NAV_LINKS.map(({ label, to }) => (
-                <li key={label}>
-                  <Link
-                    to={to}
-                    className='text-(color:--color-n3-ink) hover:text-(color:--color-n3-accent) focus-visible:text-(color:--color-n3-accent) inline-flex items-center py-2 text-[15px] transition-colors duration-200 focus-visible:outline-none'
-                  >
-                    {label}
-                  </Link>
-                </li>
-              ))}
+              {NAV_LINKS.map(({ label, to }) => {
+                const isActive =
+                  location.pathname === to ||
+                  (to !== '/tools' && location.pathname.startsWith(to))
+                return (
+                  <li key={label}>
+                    <Link
+                      to={to}
+                      className={cn(
+                        'inline-flex items-center py-2 text-[15px] transition-colors duration-200 focus-visible:outline-none',
+                        isActive
+                          ? 'text-[#ff7a2f] font-medium'
+                          : 'text-[#171717] hover:text-[#ff7a2f] focus-visible:text-[#ff7a2f]'
+                      )}
+                    >
+                      {label}
+                    </Link>
+                  </li>
+                )
+              })}
             </ul>
 
             <div className='flex items-center gap-2 sm:gap-4'>
@@ -2014,7 +2035,7 @@ const Navbar = () => {
                 <div className='flex items-center gap-3'>
                   <Link
                     to='/tools'
-                    className='n3-flip bg-(color:--color-n3-ink) focus-visible:outline-(color:--color-n3-accent) hidden h-11 items-center rounded-full px-5 text-[15px] font-medium text-white focus-visible:outline-2 focus-visible:outline-offset-2 sm:inline-flex'
+                    className='n3-flip bg-[#171717] focus-visible:outline-[#ff7a2f] hidden h-11 items-center rounded-full px-5 text-[15px] font-medium text-white focus-visible:outline-2 focus-visible:outline-offset-2 sm:inline-flex'
                   >
                     <FlipLabel className='gap-2'>
                       Open Tools
@@ -2027,13 +2048,13 @@ const Navbar = () => {
                 <>
                   <Link
                     to='/login'
-                    className='text-(color:--color-n3-ink) hover:text-(color:--color-n3-accent) hidden px-3 py-2 text-[15px] transition-colors duration-200 sm:block'
+                    className='text-[#171717] hover:text-[#ff7a2f] hidden px-3 py-2 text-[15px] transition-colors duration-200 sm:block'
                   >
                     Log in
                   </Link>
                   <Link
                     to='/login'
-                    className='n3-flip bg-(color:--color-n3-ink) focus-visible:outline-(color:--color-n3-accent) inline-flex h-11 items-center rounded-full px-5 text-[15px] font-medium text-white focus-visible:outline-2 focus-visible:outline-offset-2 sm:h-12 sm:px-6'
+                    className='n3-flip bg-[#171717] focus-visible:outline-[#ff7a2f] inline-flex h-11 items-center rounded-full px-5 text-[15px] font-medium text-white focus-visible:outline-2 focus-visible:outline-offset-2 sm:h-12 sm:px-6'
                   >
                     <FlipLabel className='gap-2'>
                       Get Started
@@ -2048,7 +2069,7 @@ const Navbar = () => {
                 aria-expanded={open}
                 aria-controls='n3-mobile-menu'
                 onClick={() => setOpen(v => !v)}
-                className='text-(color:--color-n3-ink) grid size-11 place-items-center rounded-full lg:hidden'
+                className='text-[#171717] grid size-11 place-items-center rounded-full lg:hidden'
               >
                 {open ? <X className='size-5' strokeWidth={1.6} /> : <Menu className='size-5' strokeWidth={1.6} />}
               </button>
@@ -2063,15 +2084,18 @@ const Navbar = () => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={reduce ? { opacity: 0 } : { opacity: 0, y: -6 }}
                 transition={{ duration: 0.22, ease: EASE }}
-                className='n3-frame pb-5 lg:hidden'
+                className='px-5 pb-5 sm:px-8 lg:hidden'
               >
-                <ul className='border-(color:--color-n3-ink)/8 flex flex-col border-t pt-2'>
+                <ul className='border-[#171717]/10 flex flex-col border-t pt-2'>
                   {NAV_LINKS.map(({ label, to }) => (
                     <li key={label}>
                       <Link
                         to={to}
                         onClick={() => setOpen(false)}
-                        className='text-(color:--color-n3-ink) flex h-12 items-center text-[16px]'
+                        className={cn(
+                          'flex h-12 items-center text-[16px]',
+                          location.pathname === to ? 'text-[#ff7a2f] font-medium' : 'text-[#171717]'
+                        )}
                       >
                         {label}
                       </Link>
@@ -2082,7 +2106,7 @@ const Navbar = () => {
                       <Link
                         to='/login'
                         onClick={() => setOpen(false)}
-                        className='text-(color:--color-n3-accent) flex h-12 items-center text-[16px] font-medium'
+                        className='text-[#ff7a2f] flex h-12 items-center text-[16px] font-medium'
                       >
                         Log in
                       </Link>
@@ -2097,6 +2121,8 @@ const Navbar = () => {
     </LazyMotion>
   )
 }
+
+const Navbar = () => <SyntraNavbar />
 
 const motionVars = {
   '--n3-float': MOTION.floatDistance,

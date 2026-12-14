@@ -2,11 +2,10 @@ import React, { Suspense, lazy } from "react";
 import "./App.css";
 import { createBrowserRouter, Navigate, RouterProvider } from "react-router-dom";
 
-import { FloatingNavDemo } from "./components/FloatingNavDemo";
+import { SyntraNavbar } from "./components/ui/syntra-hero";
 import ProtectedRoute from "./components/ProtectedRoute";
 import CommandPalette from "./components/CommandPalette";
 import QuickStartBanner from "./components/QuickStartBanner";
-import { useAuth } from "@/store/auth";
 
 // Route-level code splitting so each page & heavy library (Spline 3D, SyntaxHighlighter) loads on demand
 const CoreHero = lazy(() => import("./components/ui/syntra-hero"));
@@ -36,7 +35,7 @@ function ProtectedShell({ children, showTopNav = false }) {
   return (
     <ProtectedRoute>
       <>
-        {showTopNav && <FloatingNavDemo />}
+        {showTopNav && <SyntraNavbar standalone />}
         <CommandPalette />
         <Suspense fallback={<RouteLoader />}>{children}</Suspense>
       </>
@@ -45,8 +44,6 @@ function ProtectedShell({ children, showTopNav = false }) {
 }
 
 function App() {
-  const isLogin = useAuth((s) => s.isLogin);
-
   const router = createBrowserRouter([
     // PUBLIC ROUTES
     {
@@ -69,7 +66,7 @@ function App() {
       path: "/about",
       element: (
         <>
-          {isLogin && <FloatingNavDemo />}
+          <SyntraNavbar standalone />
           <Suspense fallback={<RouteLoader />}>
             <WobbleCardDemo />
           </Suspense>
@@ -80,7 +77,7 @@ function App() {
       path: "/contact",
       element: (
         <>
-          {isLogin && <FloatingNavDemo />}
+          <SyntraNavbar standalone />
           <Suspense fallback={<RouteLoader />}>
             <ContactPage />
           </Suspense>
@@ -94,7 +91,7 @@ function App() {
       element: (
         <ProtectedShell showTopNav>
           <div
-            className="min-h-screen pt-24 pb-16 px-4 sm:px-6 text-[#171717]"
+            className="min-h-screen pt-10 pb-16 px-4 sm:px-6 text-[#171717]"
             style={{
               fontFamily: "'Onest', 'IBM Plex Sans', sans-serif",
               background:
