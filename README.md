@@ -26,7 +26,7 @@ A full-stack **Applied-AI Engineering, Interview Preparation, and Real-Time Coll
 
 ```mermaid
 flowchart LR
-    UI["React 19 + Vite Frontend\n(Obsidian Rail · Keep-Alive Multi-Tool Workbench · Split View)"]
+    UI["React 19 + Vite Frontend\n(Warm Paper UI · Keep-Alive Multi-Tool Workbench · Split View)"]
     UI -->|JWT + REST + SSE| API["Express 4 API Server\n(Helmet · CORS · Per-User Rate Limiters)"]
     UI <-->|JWT-Auth WebSockets| WS["Socket.IO Realtime Server\n(Presence · Typing · Chat · Kanban)"]
 
@@ -115,10 +115,12 @@ flowchart LR
 
 ## Multi-Tool Workbench & UI Design
 
-- **Obsidian Rail Aesthetic**: High-craft matte dark interface (`#0c0c0d` canvas, `#121214` surfaces, `border-white/[0.07]` hairlines, IBM Plex Sans & IBM Plex Mono, `tabular-nums`, zero visual clutter).
+- **Warm Paper Design System**: Cohesive editorial light interface (`#f8f7f3` warm paper canvas, `#ffffff` crisp hairline cards, `#d9d6d0` borders, `#171717` ink, `#74716c` muted grey, `#ff7a2f` orange accents, `Onest` + `IBM Plex Mono` typography with `tabular-nums`, and dark code surfaces for high-contrast code editing).
+- **Interactive 5-Layer Isometric Hero (`src/components/ui/syntra-hero.tsx`)**: Hover/tap-exploded 3D isometric architecture core with orbital crystal particles, cursor-tracking floor grid spotlight, and cube-flip CTA buttons mapping all 5 platform layers.
+- **GSAP Cursor-Spotlight Tool Directory (`ChromaGrid.jsx`)**: Custom soft-3D tool thumbnails illuminated from monochrome to full color under a GSAP radial cursor spotlight.
 - **Keep-Alive Multi-Tool Switching (`MultiToolWorkbench.jsx`)**: Switching between any of the 8 tools on the `56px` left icon rail keeps visited tools mounted in memory—streams, timers, open folders, and diffs never reset.
 - **Side-by-Side Split View**: Click **Split** in the `48px` top header or **`Shift + Click`** any icon on the left rail to run two tools simultaneously (e.g., *Interview Prep* alongside *AI Agent*, or *Code Studio* alongside *Knowledge Hub*).
-- **Unified Profile Drawer**: Top-right profile trigger consolidates Profile & Streaks, BYOK API Keys, About, Contact, and Logout into a clean slide-over panel.
+- **Unified Profile Drawer & 3D Login**: Slide-over account drawer consolidating Profile & Streaks, BYOK API Keys, About, Contact, and Logout, paired with an interactive Spline 3D login screen matched to the warm paper canvas.
 
 ---
 

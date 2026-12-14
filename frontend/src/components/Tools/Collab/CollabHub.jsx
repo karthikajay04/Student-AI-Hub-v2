@@ -102,6 +102,7 @@ export default function CollabHub() {
   return (
     <ToolLayout
       title="TeamSpace"
+      theme="paper"
       tabs={[
         { id: "feed", label: "Explore ideas", count: projects.length },
         { id: "teams", label: "My teams", count: myTeams.length },
@@ -111,9 +112,9 @@ export default function CollabHub() {
       rightActions={
         <button
           onClick={() => setShowCreate(true)}
-          className="inline-flex items-center gap-1.5 h-7 px-3 rounded-md bg-[#ededed] hover:bg-white text-[#0c0c0d] text-[12px] font-medium transition-colors duration-150"
+          className="paper-btn-primary inline-flex items-center gap-1.5 h-7 px-3.5 rounded-full text-[12px] font-medium transition-colors duration-150"
         >
-          <Plus className="w-3.5 h-3.5" strokeWidth={1.5} />
+          <Plus className="w-3.5 h-3.5" strokeWidth={1.6} />
           Post idea
         </button>
       }

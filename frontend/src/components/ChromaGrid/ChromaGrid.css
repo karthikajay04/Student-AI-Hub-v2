@@ -6,30 +6,30 @@
   grid-template-columns: repeat(var(--cols, 3), 320px);
   grid-auto-rows: auto;
   justify-content: center;
-  gap: 0.75rem;
+  gap: 1rem;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 1rem;
+  padding: 0.75rem 0;
   box-sizing: border-box;
 
   --x: 50%;
   --y: 50%;
-  --r: 220px;
+  --r: 260px;
 }
 
 @media (max-width: 1124px) {
   .chroma-grid {
-    grid-template-columns: repeat(auto-fit, minmax(320px, 320px));
-    gap: 0.5rem;
-    padding: 0.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 320px));
+    gap: 0.85rem;
+    padding: 0.5rem 0;
   }
 }
 
 @media (max-width: 480px) {
   .chroma-grid {
-    grid-template-columns: 320px;
-    gap: 0.75rem;
-    padding: 1rem;
+    grid-template-columns: minmax(0, 340px);
+    gap: 0.85rem;
+    padding: 0.5rem 0;
   }
 }
 
@@ -41,27 +41,30 @@
   height: auto;
   border-radius: 20px;
   overflow: hidden;
-  border: 1px solid #333;
-  transition: border-color 0.3s ease;
-  background: var(--card-gradient);
+  border: 1px solid #d9d6d0;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.25s ease;
+  background: var(--card-gradient, #ffffff);
+  box-shadow: 0 12px 30px -22px rgba(90, 78, 62, 0.28);
 
   --mouse-x: 50%;
   --mouse-y: 50%;
-  --spotlight-color: rgba(255, 255, 255, 0.3);
+  --spotlight-color: rgba(255, 122, 47, 0.14);
 }
 
 .chroma-card:hover {
-  border-color: var(--card-border);
+  border-color: var(--card-border, #ff7a2f);
+  box-shadow: 0 20px 38px -22px rgba(255, 122, 47, 0.35);
+  transform: translateY(-2px);
 }
 
 .chroma-card::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), var(--spotlight-color), transparent 70%);
+  background: radial-gradient(circle at var(--mouse-x) var(--mouse-y), var(--spotlight-color), transparent 68%);
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.5s ease;
+  transition: opacity 0.4s ease;
   z-index: 2;
 }
 
@@ -72,36 +75,58 @@
 .chroma-img-wrapper {
   position: relative;
   z-index: 1;
-  flex: 1;
-  padding: 10px;
+  height: 175px;
+  padding: 10px 10px 0 10px;
   box-sizing: border-box;
   background: transparent;
-  transition: background 0.3s ease;
 }
 
 .chroma-img-wrapper img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 10px;
+  border-radius: 12px;
   display: block;
 }
 
 .chroma-info {
   position: relative;
   z-index: 1;
-  padding: 0.75rem 1rem;
-  color: #fff;
-  font-family: system-ui, sans-serif;
+  padding: 0.9rem 1rem 1.05rem 1rem;
+  color: #171717;
+  font-family: 'Onest', 'IBM Plex Sans', system-ui, sans-serif;
   display: grid;
   grid-template-columns: 1fr auto;
-  row-gap: 0.25rem;
-  column-gap: 0.75rem;
+  align-items: baseline;
+  row-gap: 0.35rem;
+  column-gap: 0.65rem;
 }
 
-.chroma-info .role,
+.chroma-info .name {
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: #171717;
+  margin: 0;
+}
+
 .chroma-info .handle {
-  color: #aaa;
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: #ff7a2f;
+  background: rgba(255, 122, 47, 0.1);
+  border: 1px solid rgba(255, 122, 47, 0.22);
+  padding: 0.15rem 0.5rem;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+
+.chroma-info .role {
+  grid-column: 1 / -1;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: #74716c;
+  margin: 0;
 }
 
 .chroma-overlay {
@@ -109,9 +134,9 @@
   inset: 0;
   pointer-events: none;
   z-index: 3;
-  backdrop-filter: grayscale(1) brightness(0.78);
-  -webkit-backdrop-filter: grayscale(1) brightness(0.78);
-  background: rgba(0, 0, 0, 0.001);
+  backdrop-filter: grayscale(1) contrast(0.96);
+  -webkit-backdrop-filter: grayscale(1) contrast(0.96);
+  background: rgba(248, 247, 243, 0.001);
 
   mask-image: radial-gradient(
     circle var(--r) at var(--x) var(--y),
@@ -142,9 +167,9 @@
   inset: 0;
   pointer-events: none;
   z-index: 4;
-  backdrop-filter: grayscale(1) brightness(0.78);
-  -webkit-backdrop-filter: grayscale(1) brightness(0.78);
-  background: rgba(0, 0, 0, 0.001);
+  backdrop-filter: grayscale(1) contrast(0.96);
+  -webkit-backdrop-filter: grayscale(1) contrast(0.96);
+  background: rgba(248, 247, 243, 0.001);
 
   mask-image: radial-gradient(
     circle var(--r) at var(--x) var(--y),

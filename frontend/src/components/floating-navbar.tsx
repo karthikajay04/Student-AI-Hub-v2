@@ -19,8 +19,9 @@ export const FloatingNav = ({
   return (
     <nav
       aria-label="Primary navigation"
+      style={{ fontFamily: "'Onest', 'IBM Plex Sans', sans-serif" }}
       className={cn(
-        "flex max-w-fit fixed top-4 inset-x-0 mx-auto h-10 border border-white/[0.08] rounded-[10px] bg-[#19191b]/95 backdrop-blur-md z-[5000] px-1.5 items-center gap-1",
+        "flex max-w-fit fixed top-4 inset-x-0 mx-auto h-11 rounded-full backdrop-blur-md z-[5000] px-1.5 items-center gap-1 border border-[#d9d6d0] bg-[#f8f7f3]/85 shadow-[0_10px_28px_-14px_rgba(60,50,40,0.22)]",
         className
       )}
     >
@@ -36,10 +37,10 @@ export const FloatingNav = ({
             key={`link=${idx}`}
             to={navItem.link}
             className={cn(
-              "h-7 flex items-center gap-2 px-3 rounded-[7px] text-[13px] font-medium transition-colors duration-150",
+              "h-8 flex items-center gap-2 px-4 rounded-full text-[13px] font-medium transition-colors duration-150",
               isActive
-                ? "bg-[#232325] text-[#ededed] shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]"
-                : "text-[#a1a1a6] hover:text-[#ededed]"
+                ? "bg-[#171717] text-white"
+                : "text-[#74716c] hover:text-[#171717]"
             )}
           >
             <span className="block sm:hidden">{navItem.icon}</span>

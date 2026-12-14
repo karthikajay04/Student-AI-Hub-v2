@@ -251,6 +251,7 @@ export default function InterviewPrepStudio() {
   return (
     <ToolLayout
       title="Interview Prep"
+      theme="paper"
       tabs={[
         { id: "sheets", label: "Mastery sheets" },
         { id: "room", label: "Interview room" },

@@ -42,14 +42,14 @@ export default function HistoryDrawer({
 
   return (
     <div
-      className="fixed inset-0 z-[5005] flex justify-end bg-black/60"
+      className="paper-theme fixed inset-0 z-[5005] flex justify-end bg-[#171717]/30 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-label={title}
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md h-full bg-[#0f0f10] border-l border-white/[0.08] flex flex-col"
+        className="w-full max-w-md h-full bg-[#f8f7f3] border-l border-[#d9d6d0] flex flex-col shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="h-14 px-5 border-b border-white/[0.08] flex items-center justify-between">

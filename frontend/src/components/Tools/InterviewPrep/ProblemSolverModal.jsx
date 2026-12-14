@@ -137,13 +137,13 @@ export default function ProblemSolverModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+      className="paper-theme fixed inset-0 z-50 bg-[#171717]/40 backdrop-blur-sm flex items-center justify-center p-4"
       role="dialog"
       aria-modal="true"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-6xl h-[86vh] bg-[#141415] border border-white/[0.1] rounded-2xl flex flex-col overflow-hidden"
+        className="w-full max-w-6xl h-[86vh] bg-[#f8f7f3] border border-[#d9d6d0] rounded-2xl flex flex-col overflow-hidden shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="px-5 py-3.5 border-b border-white/[0.08] flex flex-wrap items-center justify-between gap-3 bg-[#19191b]">
@@ -311,6 +311,7 @@ export default function ProblemSolverModal({
             <textarea
               value={code}
               onChange={(e) => setCode(e.target.value)}
+              spellCheck={false}
               onKeyDown={(e) => {
                 if (e.key === "Tab") {
                   e.preventDefault();
@@ -323,7 +324,7 @@ export default function ProblemSolverModal({
                 }
               }}
               placeholder="Write your solution here (or paste your accepted LeetCode code for AI verification)..."
-              className="flex-1 w-full bg-[#0f0f10] p-4 text-sm font-mono text-[#ededed] placeholder-[#55555c] focus:outline-none resize-none leading-relaxed"
+              className="code-surface flex-1 w-full bg-[#171717] p-4 text-sm font-mono text-[#f8f7f3] placeholder-[#74716c] focus:outline-none resize-none leading-relaxed"
             />
 
             {testResults && (

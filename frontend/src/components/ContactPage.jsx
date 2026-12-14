@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
+import { ArrowRight, CheckCircle2, AlertCircle } from "lucide-react";
 import { API_BASE_URL } from "../api";
 
 const ContactPage = () => {
@@ -11,21 +12,16 @@ const ContactPage = () => {
 
   const [status, setStatus] = useState("");
 
-  // Handle input change
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  // Submit form
   const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus("loading");
 
     try {
-      const res = await axios.post(
-        `${API_BASE_URL}/api/contact`, // backend endpoint
-        form
-      );
+      const res = await axios.post(`${API_BASE_URL}/api/contact`, form);
 
       if (res.data.success) {
         setStatus("success");
@@ -34,102 +30,61 @@ const ContactPage = () => {
         setStatus("error");
       }
     } catch (err) {
-      console.log(err);
+      console.error(err);
       setStatus("error");
     }
   };
 
-  // Custom animation injection
-  const CustomAnimations = () => (
-    <style>{`
-      @keyframes fadeInUp {
-        from {
-          opacity: 0;
-          transform: translateY(20px);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0);
-        }
-      }
-      
-      @keyframes shine {
-        0% { background-position: 200% center; }
-        100% { background-position: -200% center; }
-      }
-
-      .animate-fade-in-up {
-        animation: fadeInUp 0.8s ease-out forwards;
-      }
-      
-      .animate-shine {
-        animation: shine 2s linear infinite;
-      }
-    `}</style>
-  );
-
   return (
-    <div className="bg-black text-white min-h-screen w-full">
-      <CustomAnimations />
+    <div
+      className="min-h-screen w-full pt-24 pb-16 px-5 sm:px-8 text-[#171717]"
+      style={{
+        fontFamily: "'Onest', 'IBM Plex Sans', sans-serif",
+        background:
+          "radial-gradient(ellipse 60% 50% at 75% 15%, rgba(255,122,47,0.07) 0%, transparent 70%), radial-gradient(ellipse 50% 40% at 20% 0%, rgba(255,255,255,0.92) 0%, transparent 70%), #f8f7f3",
+      }}
+    >
+      <div className="max-w-2xl mx-auto">
+        <div className="mb-8 space-y-3">
+          <p className="flex items-center gap-2.5 text-[11px] font-medium tracking-[0.2em] uppercase text-[#74716c]">
+            <span className="size-2 rounded-full bg-[#ff7a2f] shadow-[0_0_0_4px_rgba(255,122,47,0.14)]" />
+            Get in touch
+          </p>
+          <h1 className="text-4xl sm:text-5xl font-normal tracking-[-0.035em] text-[#171717]">
+            Contact <span className="text-[#ff7a2f]">us.</span>
+          </h1>
+          <p className="text-base text-[#74716c] leading-relaxed">
+            Questions about Student AI Hub, feedback on a module, or collaboration ideas? Send us a note below.
+          </p>
+        </div>
 
-      <div className="pt-30 pb-12 animate-fade-in-up">
-        <div className="max-w-4xl mx-auto bg-slate-900 rounded-3xl p-8 md:p-12 shadow-xl">
-          {/* Header */}
-          <div className="text-center mb-12">
-            <span
-              className="inline-flex items-center
-              bg-gradient-to-r from-purple-900/50 via-purple-700/50 to-purple-900/50 
-              bg-[length:200%_auto] 
-              text-purple-300 text-sm font-semibold px-4 py-1.5 rounded-full mb-4
-              animate-shine"
-            >
-              + Need Any Help?
-            </span>
-
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">
-              Contact With Us
-            </h1>
-
-            <p className="text-lg text-slate-400 max-w-2xl mx-auto">
-              AI Hub unifies advanced AI tools that simplify coding, automate
-              workflows, and enhance creativity — making your development
-              process seamless and efficient.
-            </p>
-          </div>
-
-          {/* Form */}
-          <form onSubmit={handleSubmit}>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-              {/* Name */}
+        <div className="rounded-2xl border border-[#d9d6d0] bg-white/85 backdrop-blur-md p-6 sm:p-8 shadow-[0_14px_34px_-22px_rgba(90,78,62,0.28)]">
+          <form onSubmit={handleSubmit} className="space-y-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-slate-300 mb-2">
+                <label className="block text-xs font-medium text-[#171717] mb-1.5">
                   Name
                 </label>
                 <input
                   type="text"
                   name="name"
-                  placeholder="Enter your Name"
-                  className="w-full px-4 py-3 bg-slate-800 rounded-lg border border-slate-700 text-white 
-                    placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500 
-                    hover:border-purple-500 transition-all duration-300"
+                  placeholder="Your name"
+                  className="w-full h-11 px-3.5 rounded-xl bg-[#f8f7f3] border border-[#d9d6d0] text-sm text-[#171717] placeholder-[#74716c] focus:outline-none focus:bg-white focus:border-[#ff7a2f] transition-colors"
                   value={form.name}
                   onChange={handleChange}
                   required
                 />
               </div>
 
-              {/* Email */}
               <div>
-                <label className="block text-sm font-medium text-slate-300 mb-2">
+                <label className="block text-xs font-medium text-[#171717] mb-1.5">
                   Email
                 </label>
                 <input
                   type="email"
                   name="email"
-                  placeholder="Enter your Email"
-                  className="w-full px-4 py-3 bg-slate-800 rounded-lg border border-slate-700 text-white 
-                    placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-purple-500 
-                    hover:border-purple-500 transition-all duration-300"
+                  placeholder="you@example.com"
+                  className="w-full h-11 px-3.5 rounded-xl bg-[#f8f7f3] border border-[#d9d6d0] text-sm text-[#171717] placeholder-[#74716c] focus:outline-none focus:bg-white focus:border-[#ff7a2f] transition-colors"
                   value={form.email}
                   onChange={handleChange}
                   required
@@ -137,49 +92,42 @@ const ContactPage = () => {
               </div>
             </div>
 
-            {/* Message */}
-            <div className="mb-6">
-              <label className="block text-sm font-medium text-slate-300 mb-2">
+            <div>
+              <label className="block text-xs font-medium text-[#171717] mb-1.5">
                 Message
               </label>
               <textarea
                 name="message"
-                rows="5"
-                placeholder="Type your message"
-                className="w-full px-4 py-3 bg-slate-800 rounded-lg border border-slate-700 
-                  text-white placeholder-slate-500 focus:outline-none focus:ring-2
-                  focus:ring-purple-500 hover:border-purple-500 transition-all duration-300"
+                rows={5}
+                placeholder="Tell us what you're working on or how we can help..."
+                className="w-full p-3.5 rounded-xl bg-[#f8f7f3] border border-[#d9d6d0] text-sm text-[#171717] placeholder-[#74716c] focus:outline-none focus:bg-white focus:border-[#ff7a2f] transition-colors resize-none"
                 value={form.message}
                 onChange={handleChange}
                 required
               />
             </div>
 
-            {/* Submit */}
             <button
               type="submit"
-              className="w-full bg-purple-600 text-white font-bold py-3 px-6 rounded-lg 
-                hover:bg-purple-700 hover:scale-105 transition-all duration-300 
-                focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2
-                focus:ring-offset-slate-900"
+              disabled={status === "loading"}
+              className="w-full h-12 rounded-full bg-[#171717] hover:bg-[#ff7a2f] disabled:opacity-60 text-white text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors duration-200"
             >
-              Send Message
+              {status === "loading" ? "Sending..." : "Send Message"}
+              <ArrowRight className="size-4" />
             </button>
           </form>
 
-          {/* Status Messages */}
-          {status === "loading" && (
-            <p className="text-blue-400 text-center mt-4">Sending...</p>
-          )}
           {status === "success" && (
-            <p className="text-green-400 text-center mt-4">
-              Message sent successfully!
-            </p>
+            <div className="mt-5 p-3.5 rounded-xl bg-[#f0fdf4] border border-[#bbf7d0] text-[#15803d] text-sm flex items-center gap-2">
+              <CheckCircle2 className="size-4 shrink-0" />
+              Message sent successfully. We'll get back to you soon.
+            </div>
           )}
           {status === "error" && (
-            <p className="text-red-400 text-center mt-4">
-              Something went wrong. Try again.
-            </p>
+            <div className="mt-5 p-3.5 rounded-xl bg-[#fef2f2] border border-[#fecaca] text-[#dc2626] text-sm flex items-center gap-2">
+              <AlertCircle className="size-4 shrink-0" />
+              Something went wrong. Please try again.
+            </div>
           )}
         </div>
       </div>

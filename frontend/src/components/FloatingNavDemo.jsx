@@ -9,22 +9,22 @@ export function FloatingNavDemo() {
     {
       name: "Home",
       link: "/",
-      icon: <IconHome className="h-4 w-4 text-white" />,
+      icon: <IconHome className="h-4 w-4 text-current" />,
     },
     {
       name: "Tools",
       link: "/tools",
-      icon: <IconTool className="h-4 w-4 text-white" />,
+      icon: <IconTool className="h-4 w-4 text-current" />,
     },
     {
       name: "Interview Prep",
       link: "/tools/interview-prep",
-      icon: <IconTrophy className="h-4 w-4 text-white" />,
+      icon: <IconTrophy className="h-4 w-4 text-current" />,
     },
     {
       name: "TeamSpace",
       link: "/tools/collab",
-      icon: <IconUsers className="h-4 w-4 text-white" />,
+      icon: <IconUsers className="h-4 w-4 text-current" />,
     },
   ];
 

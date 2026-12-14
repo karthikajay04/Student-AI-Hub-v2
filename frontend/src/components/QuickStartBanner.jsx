@@ -56,14 +56,14 @@ export default function QuickStartBanner() {
   const completedCount = steps.filter((s) => s.done).length;
 
   return (
-    <div className="max-w-5xl mx-auto mb-6 rounded-xl border border-white/[0.08] bg-[#19191b] p-4 space-y-3">
+    <div className="max-w-5xl mx-auto mb-6 rounded-2xl border border-[#d9d6d0] bg-white/85 backdrop-blur-md p-4 space-y-3 shadow-[0_8px_24px_-18px_rgba(90,78,62,0.22)]">
       <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2 text-xs font-medium text-[#ededed] tabular-nums">
-          <ListChecks className="w-4 h-4 text-[#a1a1a6]" strokeWidth={1.5} />
+        <div className="flex items-center gap-2 text-xs font-medium text-[#171717] tabular-nums">
+          <ListChecks className="w-4 h-4 text-[#ff7a2f]" strokeWidth={1.6} />
           Quick-start checklist ({completedCount}/3)
-          <span className="text-[11px] font-normal text-[#85858b] hidden sm:inline">
+          <span className="text-[11px] font-normal text-[#74716c] hidden sm:inline">
             · Press{" "}
-            <kbd className="px-1.5 py-0.5 rounded bg-[#0f0f10] border border-white/[0.08] font-mono text-[10px] text-[#a1a1a6]">
+            <kbd className="px-1.5 py-0.5 rounded bg-[#f8f7f3] border border-[#d9d6d0] font-mono text-[10px] text-[#171717]">
               Ctrl K
             </kbd>{" "}
             anytime to jump between tools
@@ -75,9 +75,9 @@ export default function QuickStartBanner() {
             setDismissed(true);
           }}
           aria-label="Dismiss quick start"
-          className="text-[#85858b] hover:text-[#ededed] p-1 rounded-md hover:bg-[#232325] transition-colors duration-150"
+          className="text-[#74716c] hover:text-[#171717] p-1 rounded-full hover:bg-black/5 transition-colors duration-150"
         >
-          <X className="w-4 h-4" strokeWidth={1.5} />
+          <X className="w-4 h-4" strokeWidth={1.6} />
         </button>
       </div>
 
@@ -86,18 +86,18 @@ export default function QuickStartBanner() {
           <button
             key={s.label}
             onClick={() => navigate(s.path)}
-            className={`flex items-center gap-2.5 px-3 py-2.5 rounded-lg border text-left text-xs font-medium transition-colors duration-150 ${
+            className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border text-left text-xs font-medium transition-colors duration-150 ${
               s.done
-                ? "bg-[#0f0f10] border-[#4cc38a]/30 text-[#4cc38a]"
-                : "bg-[#0f0f10] hover:bg-[#232325] border-white/[0.08] text-[#ededed]"
+                ? "bg-[#f0fdf4] border-[#bbf7d0] text-[#15803d]"
+                : "bg-[#f8f7f3] hover:bg-white border-[#d9d6d0] hover:border-[#ff7a2f]/50 text-[#171717]"
             }`}
           >
             {s.done ? (
-              <CheckCircle2 className="w-4 h-4 text-[#4cc38a] shrink-0" strokeWidth={1.5} />
+              <CheckCircle2 className="w-4 h-4 text-[#16a34a] shrink-0" strokeWidth={1.6} />
             ) : (
-              <Circle className="w-4 h-4 text-[#55555c] shrink-0" strokeWidth={1.5} />
+              <Circle className="w-4 h-4 text-[#a8a399] shrink-0" strokeWidth={1.6} />
             )}
-            <span className="font-mono text-[10px] text-[#85858b]">{s.index}</span>
+            <span className="font-mono text-[10px] text-[#74716c]">{s.index}</span>
             <span className="truncate">{s.label}</span>
           </button>
         ))}

@@ -12,12 +12,22 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/store/auth";
 
-export default function AccountSidebar() {
+export default function AccountSidebar({ inline = false, open: controlledOpen, onClose }) {
   const navigate = useNavigate();
   const location = useLocation();
   const user = useAuth((s) => s.user);
   const logout = useAuth((s) => s.logout);
-  const [open, setOpen] = useState(false);
+  const [internalOpen, setInternalOpen] = useState(false);
+
+  const isControlled = typeof onClose === "function";
+  const open = isControlled ? Boolean(controlledOpen) : internalOpen;
+  const setOpen = (val) => {
+    if (isControlled) {
+      if (!val) onClose();
+    } else {
+      setInternalOpen(val);
+    }
+  };
 
   useEffect(() => {
     setOpen(false);
@@ -63,43 +73,48 @@ export default function AccountSidebar() {
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => setOpen(true)}
-        aria-label="Open account menu"
-        className="fixed top-4 right-6 z-[5001] flex items-center gap-2.5 h-10 pl-1.5 pr-3 rounded-[10px] bg-[#19191b] hover:bg-[#232325] border border-white/[0.08] transition-colors duration-150"
-      >
-        <div className="w-7 h-7 rounded-[6px] bg-[#232325] border border-white/[0.08] flex items-center justify-center font-mono text-[12px] font-medium text-[#ededed]">
-          {initials}
-        </div>
-        <span className="hidden md:block text-[13px] font-medium text-[#ededed] max-w-[110px] truncate">
-          {user?.name || "Account"}
-        </span>
-      </button>
+      {!isControlled && (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label="Open account menu"
+          className={`${
+            inline ? "relative" : "fixed top-4 right-6 z-[5001]"
+          } flex items-center gap-2.5 h-10 pl-1.5 pr-3.5 rounded-full bg-white/85 hover:bg-white border border-[#d9d6d0] text-[#171717] shadow-[0_4px_14px_-6px_rgba(60,50,40,0.16)] backdrop-blur-md transition-colors duration-150`}
+        >
+          <div className="w-7 h-7 rounded-full bg-[#171717] flex items-center justify-center font-mono text-[11px] font-medium text-white">
+            {initials}
+          </div>
+          <span className="hidden md:block text-[13px] font-medium text-[#171717] max-w-[110px] truncate">
+            {user?.name || "Account"}
+          </span>
+        </button>
+      )}
 
       {open && (
         <div
-          className="fixed inset-0 z-[5002] bg-black/60 flex justify-end"
+          className="fixed inset-0 z-[5002] bg-[#171717]/30 backdrop-blur-[2px] flex justify-end"
           role="dialog"
           aria-modal="true"
           aria-label="Account menu"
           onClick={() => setOpen(false)}
         >
           <aside
-            className="w-[272px] h-full bg-[#0f0f10] border-l border-white/[0.08] flex flex-col justify-between"
+            className="w-[280px] h-full bg-[#f8f7f3] border-l border-[#d9d6d0] flex flex-col justify-between shadow-2xl"
+            style={{ fontFamily: "'Onest', 'IBM Plex Sans', sans-serif" }}
             onClick={(e) => e.stopPropagation()}
           >
             <div>
-              <div className="p-4 border-b border-white/[0.08] flex items-center justify-between gap-3">
+              <div className="p-4 border-b border-[#d9d6d0] flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-9 h-9 rounded-[8px] bg-[#232325] border border-white/[0.08] flex items-center justify-center font-mono text-[13px] font-medium text-[#ededed] shrink-0">
+                  <div className="w-9 h-9 rounded-full bg-[#171717] flex items-center justify-center font-mono text-[12px] font-medium text-white shrink-0">
                     {initials}
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[14px] font-medium text-[#ededed] truncate">
+                    <p className="text-[14px] font-semibold text-[#171717] truncate">
                       {user?.name || "Student"}
                     </p>
-                    <p className="text-[12px] text-[#85858b] truncate">
+                    <p className="text-[12px] text-[#74716c] truncate">
                       {user?.email || "Signed in"}
                     </p>
                   </div>
@@ -107,55 +122,59 @@ export default function AccountSidebar() {
                 <button
                   onClick={() => setOpen(false)}
                   aria-label="Close sidebar"
-                  className="p-1.5 rounded-[8px] text-[#85858b] hover:text-[#ededed] hover:bg-[#232325] transition-colors duration-150"
+                  className="p-1.5 rounded-full text-[#74716c] hover:text-[#171717] hover:bg-black/5 transition-colors duration-150"
                 >
-                  <X className="w-4 h-4 stroke-[1.5]" />
+                  <X className="w-4 h-4 stroke-[1.6]" />
                 </button>
               </div>
 
               <div className="p-4">
-                <p className="text-[12px] text-[#85858b] px-2 mb-2">Account</p>
+                <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#74716c] px-2.5 mb-2">
+                  Account
+                </p>
                 <div className="space-y-1">
                   {primaryLinks.map(({ label, icon: Icon, path }) => (
                     <button
                       key={path}
                       onClick={() => go(path)}
-                      className="w-full h-9 flex items-center justify-between gap-2 px-2.5 rounded-[8px] text-left text-[14px] text-[#a1a1a6] hover:text-[#ededed] hover:bg-[#19191b] transition-colors duration-150"
+                      className="w-full h-10 flex items-center justify-between gap-2 px-2.5 rounded-xl text-left text-[14px] text-[#171717] hover:bg-white hover:shadow-xs transition-all duration-150"
                     >
                       <span className="flex items-center gap-2.5">
-                        <Icon className="w-4 h-4 stroke-[1.5] text-[#85858b]" />
+                        <Icon className="w-4 h-4 stroke-[1.6] text-[#ff7a2f]" />
                         {label}
                       </span>
-                      <ChevronRight className="w-4 h-4 stroke-[1.5] text-[#85858b]" />
+                      <ChevronRight className="w-4 h-4 stroke-[1.5] text-[#74716c]" />
                     </button>
                   ))}
                 </div>
 
-                <p className="text-[12px] text-[#85858b] px-2 mt-6 mb-2">Information</p>
+                <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#74716c] px-2.5 mt-6 mb-2">
+                  Information
+                </p>
                 <div className="space-y-1">
                   {secondaryLinks.map(({ label, icon: Icon, path }) => (
                     <button
                       key={path}
                       onClick={() => go(path)}
-                      className="w-full h-9 flex items-center justify-between gap-2 px-2.5 rounded-[8px] text-left text-[14px] text-[#a1a1a6] hover:text-[#ededed] hover:bg-[#19191b] transition-colors duration-150"
+                      className="w-full h-10 flex items-center justify-between gap-2 px-2.5 rounded-xl text-left text-[14px] text-[#171717] hover:bg-white hover:shadow-xs transition-all duration-150"
                     >
                       <span className="flex items-center gap-2.5">
-                        <Icon className="w-4 h-4 stroke-[1.5] text-[#85858b]" />
+                        <Icon className="w-4 h-4 stroke-[1.6] text-[#74716c]" />
                         {label}
                       </span>
-                      <ChevronRight className="w-4 h-4 stroke-[1.5] text-[#85858b]" />
+                      <ChevronRight className="w-4 h-4 stroke-[1.5] text-[#74716c]" />
                     </button>
                   ))}
                 </div>
               </div>
             </div>
 
-            <div className="p-4 border-t border-white/[0.08]">
+            <div className="p-4 border-t border-[#d9d6d0]">
               <button
                 onClick={handleLogout}
-                className="w-full h-9 flex items-center justify-center gap-2 rounded-[8px] bg-[#19191b] hover:bg-[#232325] border border-white/[0.08] text-[#e5484d] text-[13px] font-medium transition-colors duration-150"
+                className="w-full h-10 flex items-center justify-center gap-2 rounded-full bg-white hover:bg-[#fff5f5] border border-[#d9d6d0] text-[#dc2626] text-[13px] font-medium transition-colors duration-150"
               >
-                <LogOut className="w-4 h-4 stroke-[1.5]" />
+                <LogOut className="w-4 h-4 stroke-[1.6]" />
                 Sign out
               </button>
             </div>

@@ -85,14 +85,14 @@ export default function CommandPalette() {
 
   return (
     <div
-      className="fixed inset-0 z-[100] bg-black/75 backdrop-blur-sm flex items-start justify-center pt-24 px-4"
+      className="paper-theme fixed inset-0 z-[100] bg-[#171717]/35 backdrop-blur-sm flex items-start justify-center pt-24 px-4"
       role="dialog"
       aria-modal="true"
       aria-label="Command palette"
       onClick={() => setOpen(false)}
     >
       <div
-        className="w-full max-w-xl bg-[#141415] border border-white/[0.1] rounded-2xl overflow-hidden"
+        className="w-full max-w-xl bg-[#f8f7f3] border border-[#d9d6d0] rounded-2xl overflow-hidden shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-3 px-4 py-3.5 border-b border-white/[0.08]">

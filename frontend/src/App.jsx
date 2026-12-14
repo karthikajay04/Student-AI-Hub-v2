@@ -9,9 +9,7 @@ import QuickStartBanner from "./components/QuickStartBanner";
 import { useAuth } from "@/store/auth";
 
 // Route-level code splitting so each page & heavy library (Spline 3D, SyntaxHighlighter) loads on demand
-const BackgroundLinesDemo = lazy(() =>
-  import("./components/BackgroundLinesDemo").then((m) => ({ default: m.BackgroundLinesDemo }))
-);
+const CoreHero = lazy(() => import("./components/ui/syntra-hero"));
 const ChromaGrid = lazy(() => import("./components/ChromaGrid/ChromaGrid"));
 const WobbleCardDemo = lazy(() =>
   import("./components/WobbleCardDemo").then((m) => ({ default: m.WobbleCardDemo }))
@@ -28,7 +26,7 @@ const TeamWorkspace = lazy(() => import("./components/Tools/Collab/TeamWorkspace
 
 function RouteLoader() {
   return (
-    <div className="min-h-screen bg-[#141415] flex items-center justify-center text-[#85858b] text-xs font-mono">
+    <div className="min-h-screen bg-[#f8f7f3] flex items-center justify-center text-[#74716c] text-xs font-mono">
       Loading workspace...
     </div>
   );
@@ -54,12 +52,9 @@ function App() {
     {
       path: "/",
       element: (
-        <>
-          {isLogin && <FloatingNavDemo />}
-          <Suspense fallback={<RouteLoader />}>
-            <BackgroundLinesDemo />
-          </Suspense>
-        </>
+        <Suspense fallback={<RouteLoader />}>
+          <CoreHero />
+        </Suspense>
       ),
     },
     {
@@ -98,27 +93,46 @@ function App() {
       path: "/tools",
       element: (
         <ProtectedShell showTopNav>
-          <div className="min-h-screen bg-[#0c0c0d] pt-28 pb-12 px-4">
+          <div
+            className="min-h-screen pt-24 pb-16 px-4 sm:px-6 text-[#171717]"
+            style={{
+              fontFamily: "'Onest', 'IBM Plex Sans', sans-serif",
+              background:
+                "radial-gradient(ellipse 60% 50% at 80% 10%, rgba(255,122,47,0.06) 0%, transparent 70%), radial-gradient(ellipse 60% 50% at 20% 0%, rgba(255,255,255,0.9) 0%, transparent 70%), #f8f7f3",
+            }}
+          >
+            <div className="max-w-5xl mx-auto mb-6">
+              <p className="flex items-center gap-2.5 text-[11px] font-medium tracking-[0.2em] uppercase text-[#74716c]">
+                <span className="size-2 rounded-full bg-[#ff7a2f] shadow-[0_0_0_4px_rgba(255,122,47,0.14)]" />
+                Multi-tool AI workbench
+              </p>
+              <h1 className="mt-2.5 text-3xl sm:text-4xl font-normal tracking-[-0.03em] text-[#171717]">
+                Choose a workspace <span className="text-[#ff7a2f]">module.</span>
+              </h1>
+            </div>
+
             <QuickStartBanner />
-            <div className="max-w-5xl mx-auto mb-8 rounded-xl border border-white/[0.1] bg-[#19191b] p-5 flex flex-wrap items-center justify-between gap-4">
-              <div className="space-y-1">
-                <span className="text-[11px] font-mono text-[#85858b]">
+
+            <div className="max-w-5xl mx-auto mb-8 rounded-2xl border border-[#d9d6d0] bg-white/85 backdrop-blur-md p-6 flex flex-wrap items-center justify-between gap-4 shadow-[0_14px_34px_-22px_rgba(90,78,62,0.28)]">
+              <div className="space-y-1.5">
+                <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#ff7a2f] font-medium">
                   07 · Flagship module
                 </span>
-                <h2 className="text-xl font-medium tracking-tight text-[#ededed]">
+                <h2 className="text-xl font-semibold tracking-[-0.02em] text-[#171717]">
                   Interview Prep Studio — Mastery-Gated DSA &amp; System Design
                 </h2>
-                <p className="text-xs text-[#85858b] max-w-2xl leading-relaxed">
+                <p className="text-sm text-[#74716c] max-w-2xl leading-relaxed">
                   Pass AI gatekeeper interviews to unlock Blind 75 and System Design checkpoints, run 50k RPS architecture stress tests, and track Start → Now readiness.
                 </p>
               </div>
               <a
                 href="/tools/interview-prep"
-                className="h-9 px-4 inline-flex items-center rounded-lg bg-[#ededed] hover:bg-white text-[#141415] text-xs font-medium transition-colors duration-150 shrink-0"
+                className="h-10 px-5 inline-flex items-center rounded-full bg-[#ff7a2f] hover:bg-[#ea681e] text-white text-xs font-medium transition-colors duration-150 shrink-0"
               >
                 Open Interview Studio →
               </a>
             </div>
+
             <ChromaGrid />
           </div>
         </ProtectedShell>

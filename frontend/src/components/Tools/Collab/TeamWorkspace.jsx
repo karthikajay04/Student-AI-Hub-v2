@@ -393,7 +393,7 @@ export default function TeamWorkspace() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#141415] text-[#85858b] flex items-center justify-center text-sm">
+      <div className="min-h-screen bg-[#f8f7f3] text-[#74716c] flex items-center justify-center text-sm">
         Loading workspace...
       </div>
     );
@@ -401,11 +401,11 @@ export default function TeamWorkspace() {
 
   if (!workspace) {
     return (
-      <div className="min-h-screen bg-[#141415] text-[#ededed] pt-32 px-6 text-center space-y-4">
-        <p className="text-[#e5484d] text-sm">{error || "Workspace not found."}</p>
+      <div className="min-h-screen bg-[#f8f7f3] text-[#171717] pt-32 px-6 text-center space-y-4">
+        <p className="text-[#dc2626] text-sm">{error || "Workspace not found."}</p>
         <button
           onClick={() => navigate("/tools/collab")}
-          className="h-8 px-3.5 rounded-lg bg-[#ededed] hover:bg-white text-[#141415] text-xs font-medium"
+          className="h-9 px-4 rounded-full bg-[#171717] hover:bg-[#ff7a2f] text-white text-xs font-medium transition-colors"
         >
           Back to TeamSpace
         </button>
@@ -418,6 +418,7 @@ export default function TeamWorkspace() {
   return (
     <ToolLayout
       title={workspace.project.title}
+      theme="paper"
       tabs={[
         { id: "channels", label: "Channels" },
         { id: "kanban", label: "Kanban", count: workspace.tasks.length },

@@ -18,9 +18,9 @@
 
 html,
 body {
-  background-color: var(--bg-page);
-  color: var(--text-primary);
-  font-family: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: #f8f7f3;
+  color: #171717;
+  font-family: "Onest", "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -33,4 +33,141 @@ kbd,
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+   Warm Paper Theme (.paper-theme) — Syntra palette (#f8f7f3 / #171717 / #ff7a2f)
+   Applied to TeamSpace & Interview Prep Studio so every card, subview, and
+   modal renders cleanly on warm paper without altering dark Obsidian tools.
+   ============================================================================ */
+.paper-theme {
+  color: #171717;
+  font-family: "Onest", "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Canvas & surface remapping */
+.paper-theme .bg-\[\#09090a\],
+.paper-theme .bg-\[\#0c0c0d\],
+.paper-theme .bg-\[\#0f0f10\],
+.paper-theme .bg-\[\#141415\],
+.paper-theme .bg-\[\#141416\] {
+  background-color: #f8f7f3 !important;
+}
+
+.paper-theme .bg-\[\#121214\],
+.paper-theme .bg-\[\#19191b\],
+.paper-theme .bg-\[\#1a1a1d\] {
+  background-color: rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 10px 28px -22px rgba(90, 78, 62, 0.25);
+}
+
+.paper-theme .bg-\[\#232325\],
+.paper-theme .bg-white\/\[0\.04\],
+.paper-theme .bg-white\/\[0\.05\],
+.paper-theme .bg-white\/\[0\.06\],
+.paper-theme .bg-white\/\[0\.07\] {
+  background-color: #f1efe9 !important;
+}
+
+.paper-theme .hover\:bg-\[\#232325\]:hover,
+.paper-theme .hover\:bg-\[\#19191b\]:hover,
+.paper-theme .hover\:bg-white\/\[0\.04\]:hover,
+.paper-theme .hover\:bg-white\/\[0\.05\]:hover,
+.paper-theme .hover\:bg-white\/\[0\.06\]:hover {
+  background-color: #ffffff !important;
+}
+
+/* Borders */
+.paper-theme .border-white\/\[0\.06\],
+.paper-theme .border-white\/\[0\.07\],
+.paper-theme .border-white\/\[0\.08\],
+.paper-theme .border-white\/\[0\.1\],
+.paper-theme .border-white\/\[0\.12\],
+.paper-theme .border-white\/\[0\.14\],
+.paper-theme .border-white\/\[0\.16\],
+.paper-theme .border-white\/\[0\.2\] {
+  border-color: #d9d6d0 !important;
+}
+
+.paper-theme .divide-white\/\[0\.06\] > :not(:last-child),
+.paper-theme .divide-white\/\[0\.07\] > :not(:last-child),
+.paper-theme .divide-white\/\[0\.08\] > :not(:last-child) {
+  border-color: #d9d6d0 !important;
+}
+
+/* Typography */
+.paper-theme .text-\[\#ededed\],
+.paper-theme .text-white {
+  color: #171717 !important;
+}
+
+.paper-theme .text-\[\#a1a1a6\],
+.paper-theme .text-\[\#85858b\],
+.paper-theme .text-\[\#6e6e73\],
+.paper-theme .text-\[\#55555c\] {
+  color: #74716c !important;
+}
+
+.paper-theme .placeholder-\[\#6e6e73\]::placeholder,
+.paper-theme .placeholder-\[\#85858b\]::placeholder,
+.paper-theme .placeholder-\[\#55555c\]::placeholder {
+  color: #9a958d !important;
+}
+
+/* Primary & accent buttons */
+.paper-theme .bg-\[\#ededed\] {
+  background-color: #171717 !important;
+  color: #ffffff !important;
+}
+
+.paper-theme .bg-\[\#ededed\]:hover {
+  background-color: #ff7a2f !important;
+  color: #ffffff !important;
+}
+
+.paper-theme .bg-\[\#3b82f6\],
+.paper-theme .bg-blue-600 {
+  background-color: #ff7a2f !important;
+  color: #ffffff !important;
+}
+
+.paper-theme .bg-\[\#3b82f6\]:hover,
+.paper-theme .bg-blue-600:hover {
+  background-color: #ea681e !important;
+}
+
+.paper-theme .text-\[\#3b82f6\] {
+  color: #ff7a2f !important;
+}
+
+.paper-theme .border-\[\#3b82f6\],
+.paper-theme .focus\:border-\[\#3b82f6\]:focus {
+  border-color: #ff7a2f !important;
+}
+
+/* Keep explicit white-on-accent buttons legible */
+.paper-theme .paper-btn-primary {
+  background-color: #ff7a2f !important;
+  color: #ffffff !important;
+}
+
+.paper-theme .paper-btn-primary:hover {
+  background-color: #ea681e !important;
+}
+
+.paper-theme .paper-btn-ink {
+  background-color: #171717 !important;
+  color: #ffffff !important;
+}
+
+.paper-theme .paper-btn-ink:hover {
+  background-color: #ff7a2f !important;
+}
+
+/* Preserve dark code editor surfaces inside ProblemSolverModal & InterviewRoom */
+.paper-theme .code-surface,
+.paper-theme pre {
+  background-color: #171717 !important;
+  color: #f8f7f3 !important;
+  border-color: #2c2b29 !important;
 }

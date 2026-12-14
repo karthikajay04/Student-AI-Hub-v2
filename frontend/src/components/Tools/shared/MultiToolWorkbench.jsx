@@ -40,7 +40,7 @@ export const WORKBENCH_TOOLS = [
 
 function ToolFallback() {
   return (
-    <div className="flex-1 flex items-center justify-center bg-[#0c0c0d] text-xs font-mono text-[#6e6e73]">
+    <div className="flex-1 flex items-center justify-center bg-[#f8f7f3] text-xs font-mono text-[#74716c]">
       Loading tool...
     </div>
   );
@@ -103,29 +103,32 @@ export default function MultiToolWorkbench() {
 
   return (
     <WorkbenchContext.Provider value={ctxValue}>
-      <div className="h-screen w-screen overflow-hidden bg-[#0c0c0d] text-[#ededed] flex">
-        {/* Shared 56px Obsidian Left Icon Rail */}
-        <aside className="w-14 shrink-0 h-full bg-[#0c0c0d] border-r border-white/[0.07] flex flex-col items-center justify-between py-2.5 z-30">
+      <div
+        className="h-screen w-screen overflow-hidden bg-[#f8f7f3] text-[#171717] flex"
+        style={{ fontFamily: "'Onest', 'IBM Plex Sans', sans-serif" }}
+      >
+        {/* Shared 56px Warm Paper Left Icon Rail */}
+        <aside className="w-14 shrink-0 h-full bg-[#f8f7f3] border-r border-[#d9d6d0] flex flex-col items-center justify-between py-2.5 z-30">
           <div className="flex flex-col items-center gap-1 w-full">
             <button
               type="button"
               onClick={() => navigate("/")}
               title="Home"
-              className="w-9 h-9 rounded-lg flex items-center justify-center text-[#85858b] hover:text-[#ededed] hover:bg-white/[0.05] transition-colors duration-150"
+              className="w-9 h-9 rounded-xl flex items-center justify-center text-[#74716c] hover:text-[#171717] hover:bg-black/5 transition-colors duration-150"
             >
-              <Home className="w-4 h-4" strokeWidth={1.5} />
+              <Home className="w-4 h-4" strokeWidth={1.6} />
             </button>
 
             <button
               type="button"
               onClick={() => navigate("/tools")}
               title="All tools directory"
-              className="w-9 h-9 rounded-lg flex items-center justify-center text-[#85858b] hover:text-[#ededed] hover:bg-white/[0.05] transition-colors duration-150"
+              className="w-9 h-9 rounded-xl flex items-center justify-center text-[#74716c] hover:text-[#171717] hover:bg-black/5 transition-colors duration-150"
             >
-              <LayoutGrid className="w-4 h-4" strokeWidth={1.5} />
+              <LayoutGrid className="w-4 h-4" strokeWidth={1.6} />
             </button>
 
-            <div className="w-6 h-px bg-white/[0.07] my-1.5" />
+            <div className="w-6 h-px bg-[#d9d6d0] my-1.5" />
 
             {WORKBENCH_TOOLS.map((item) => {
               const Icon = item.icon;
@@ -137,8 +140,8 @@ export default function MultiToolWorkbench() {
                 <div key={item.id} className="relative w-full flex justify-center">
                   {(isPrimary || isSplit) && (
                     <span
-                      className={`absolute left-0 top-1.5 bottom-1.5 w-[2px] rounded-r ${
-                        isPrimary ? "bg-[#3b82f6]" : "bg-[#4cc38a]"
+                      className={`absolute left-0 top-1.5 bottom-1.5 w-[2.5px] rounded-r ${
+                        isPrimary ? "bg-[#ff7a2f]" : "bg-[#16a34a]"
                       }`}
                     />
                   )}
@@ -152,17 +155,19 @@ export default function MultiToolWorkbench() {
                       }
                     }}
                     title={`${item.label} (Shift+Click to open side-by-side)`}
-                    className={`relative w-9 h-9 rounded-lg flex items-center justify-center transition-colors duration-150 ${
-                      isPrimary || isSplit
-                        ? "bg-white/[0.07] text-[#ededed]"
-                        : "text-[#85858b] hover:text-[#ededed] hover:bg-white/[0.05]"
+                    className={`relative w-9 h-9 rounded-xl flex items-center justify-center transition-all duration-150 ${
+                      isPrimary
+                        ? "bg-white border border-[#d9d6d0] text-[#ff7a2f] shadow-xs"
+                        : isSplit
+                        ? "bg-[#f0fdf4] border border-[#bbf7d0] text-[#15803d]"
+                        : "text-[#74716c] hover:text-[#171717] hover:bg-black/5"
                     }`}
                   >
-                    <Icon className="w-4 h-4" strokeWidth={1.5} />
+                    <Icon className="w-4 h-4" strokeWidth={1.6} />
                     {isOpenInBg && (
                       <span
                         title="Active in background"
-                        className="absolute bottom-1 right-1 w-1.5 h-1.5 rounded-full bg-[#4cc38a]/80"
+                        className="absolute bottom-1 right-1 w-1.5 h-1.5 rounded-full bg-[#16a34a]"
                       />
                     )}
                   </button>
@@ -176,16 +181,16 @@ export default function MultiToolWorkbench() {
               type="button"
               onClick={triggerCommandPalette}
               title="Command palette (Ctrl+K)"
-              className="w-9 h-9 rounded-lg flex items-center justify-center text-[#85858b] hover:text-[#ededed] hover:bg-white/[0.05] transition-colors duration-150"
+              className="w-9 h-9 rounded-xl flex items-center justify-center text-[#74716c] hover:text-[#171717] hover:bg-black/5 transition-colors duration-150"
             >
-              <Search className="w-4 h-4" strokeWidth={1.5} />
+              <Search className="w-4 h-4" strokeWidth={1.6} />
             </button>
 
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
               title="Account & API keys"
-              className="w-8 h-8 rounded-lg border bg-[#141416] border-white/[0.1] text-[11px] font-medium text-[#a1a1a6] hover:text-[#ededed] hover:border-white/[0.2] flex items-center justify-center transition-colors duration-150"
+              className="w-8 h-8 rounded-full border bg-[#171717] border-[#171717] text-[11px] font-medium text-white hover:bg-[#ff7a2f] hover:border-[#ff7a2f] flex items-center justify-center transition-colors duration-150"
             >
               {initials}
             </button>
@@ -206,7 +211,7 @@ export default function MultiToolWorkbench() {
                 className={
                   visible
                     ? `relative flex-1 min-w-0 h-full flex flex-col overflow-hidden ${
-                        isSplit ? "border-l border-white/[0.07]" : ""
+                        isSplit ? "border-l border-[#d9d6d0]" : ""
                       }`
                     : "hidden"
                 }
@@ -216,9 +221,9 @@ export default function MultiToolWorkbench() {
                     type="button"
                     onClick={closeSplit}
                     title="Close split pane"
-                    className="absolute top-2.5 right-3 z-20 h-7 w-7 rounded-md bg-[#121214] hover:bg-white/[0.08] border border-white/[0.08] text-[#85858b] hover:text-[#ededed] flex items-center justify-center transition-colors duration-150"
+                    className="absolute top-2.5 right-3 z-20 h-7 w-7 rounded-full bg-white hover:bg-[#fff7ed] border border-[#d9d6d0] text-[#74716c] hover:text-[#ff7a2f] flex items-center justify-center transition-colors duration-150 shadow-xs"
                   >
-                    <X className="w-3.5 h-3.5" strokeWidth={1.5} />
+                    <X className="w-3.5 h-3.5" strokeWidth={1.6} />
                   </button>
                 )}
                 <Suspense fallback={<ToolFallback />}>

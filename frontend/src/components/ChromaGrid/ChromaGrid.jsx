@@ -1,6 +1,12 @@
 import { useRef, useEffect } from "react";
 import { gsap } from "gsap";
-import { useNavigate } from "react-router-dom"; // 👈 import navigate hook
+import { useNavigate } from "react-router-dom";
+import aiAgentImg from "../../assets/tools/ai-agent.jpg";
+import knowledgeHubImg from "../../assets/tools/knowledge-hub.jpg";
+import codeStudioImg from "../../assets/tools/code-studio.jpg";
+import resumeAnalyzerImg from "../../assets/tools/resume-analyzer.jpg";
+import studyPlannerImg from "../../assets/tools/study-planner.jpg";
+import telemetryImg from "../../assets/tools/telemetry.jpg";
 import "./ChromaGrid.css";
 
 export const ChromaGrid = ({
@@ -22,63 +28,57 @@ export const ChromaGrid = ({
 
   const demo = [
     {
-      image:
-        "https://plus.unsplash.com/premium_photo-1725907643556-e987fab4b09d?auto=format&fit=crop&q=80&w=1170",
+      image: aiAgentImg,
       title: "AI Agent",
       subtitle: "Streaming SSE + Tool-Calling over your Knowledge Base & Roadmap",
       handle: "SSE · ReAct Tools",
-      borderColor: "#8B5CF6",
-      gradient: "linear-gradient(225deg, #8B5CF6, #000)",
+      borderColor: "#ff7a2f",
+      gradient: "linear-gradient(180deg, #ffffff 0%, #fffaf6 100%)",
       url: "/tools/aichatbot",
     },
     {
-      image:
-        "https://images.unsplash.com/photo-1532153975070-2e9ab71f1b14?auto=format&fit=crop&q=60&w=600",
+      image: knowledgeHubImg,
       title: "Knowledge Hub (RAG)",
       subtitle: "PDF, Text & YouTube summarizer indexed into Hybrid pgvector RAG",
       handle: "pgvector · RRF",
-      borderColor: "#F59E0B",
-      gradient: "linear-gradient(165deg, #F59E0B, #000)",
+      borderColor: "#ff7a2f",
+      gradient: "linear-gradient(180deg, #ffffff 0%, #fffaf6 100%)",
       url: "/tools/knowledge-hub",
     },
     {
-      image:
-        "https://images.unsplash.com/photo-1564931768778-d9da47b54c68?auto=format&fit=crop&q=60&w=600",
+      image: codeStudioImg,
       title: "Code Studio",
-      subtitle: "Generate & debug code with automatic multi-LLM failover",
-      handle: "Failover Router",
-      borderColor: "#4F46E5",
-      gradient: "linear-gradient(145deg, #4F46E5, #000)",
+      subtitle: "Local repo AI agent with .aiignore permissions, diffs & debugger",
+      handle: "Repo Agent",
+      borderColor: "#ff7a2f",
+      gradient: "linear-gradient(180deg, #ffffff 0%, #fffaf6 100%)",
       url: "/tools/code-studio",
     },
     {
-      image:
-        "https://plus.unsplash.com/premium_photo-1661779134041-9d618ec4c812?auto=format&fit=crop&q=60&w=600",
+      image: resumeAnalyzerImg,
       title: "Resume & JD Analyzer",
-      subtitle: "Schema-validated ATS scoring, skill gaps & bullet rewrites",
+      subtitle: "Schema-validated ATS scoring, skill gaps & live inline editor",
       handle: "Structured JSON",
-      borderColor: "#14B8A6",
-      gradient: "linear-gradient(135deg, #14B8A6, #000)",
+      borderColor: "#ff7a2f",
+      gradient: "linear-gradient(180deg, #ffffff 0%, #fffaf6 100%)",
       url: "/tools/resumeanalyzer",
     },
     {
-      image:
-        "https://media.licdn.com/dms/image/v2/D5612AQGjfCNSZ0mAtg/article-cover_image-shrink_600_2000/article-cover_image-shrink_600_2000/0/1704079585014?e=2147483647&v=beta&t=VkHg1kmkag5WWndOKTB73ZfEGUDBaQVv3Q2asVAZR4k",
+      image: studyPlannerImg,
       title: "Study Planner",
       subtitle: "AI Roadmaps, Notes/To-Do & Focus Timer in one workspace",
       handle: "Postgres · Auth",
-      borderColor: "#10B981",
-      gradient: "linear-gradient(210deg, #10B981, #000)",
+      borderColor: "#ff7a2f",
+      gradient: "linear-gradient(180deg, #ffffff 0%, #fffaf6 100%)",
       url: "/tools/study-planner",
     },
     {
-      image:
-        "https://images.unsplash.com/photo-1677506050626-90651f770d0a?w=600&auto=format&fit=crop&q=60",
+      image: telemetryImg,
       title: "AI Gateway & Telemetry",
       subtitle: "Live TTFT, p95 latency, cache hit rate & circuit-breaker health",
       handle: "Observability",
-      borderColor: "#06B6D4",
-      gradient: "linear-gradient(135deg, #06B6D4, #000)",
+      borderColor: "#ff7a2f",
+      gradient: "linear-gradient(180deg, #ffffff 0%, #fffaf6 100%)",
       url: "/tools/telemetry",
     },
   ];
