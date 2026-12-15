@@ -22,9 +22,9 @@ import { useToolHistory } from "../../hooks/useToolHistory";
 
 const PROVIDERS = [
   { id: "gemini", label: "Gemini 2.0" },
-  { id: "cerebras", label: "Cerebras" },
-  { id: "openrouter", label: "OpenRouter" },
-  { id: "llama", label: "Llama 3" },
+  { id: "openrouter", label: "Meta Muse Ember (Free)" },
+  { id: "nemotron", label: "NVIDIA Nemotron 3.5 (Free)" },
+  { id: "gemma4", label: "Google Gemma 4 26B (Free)" },
   { id: "ollama", label: "Ollama" },
 ];
 

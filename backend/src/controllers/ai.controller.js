@@ -1,5 +1,7 @@
 // src/controllers/ai.controller.js
 const aiGateway = require("../services/aiGateway.service");
+const openrouterService = require("../services/openrouter.service");
+const { getUserProviderConfigs } = require("../services/userKeys.service");
 const { getTelemetrySummary } = require("../services/telemetry.service");
 const {
   AI_TUTOR_STREAM,
@@ -101,10 +103,10 @@ const handleStreamGeneration = async (req, res) => {
   }
 };
 
-// ⚡ Specialized Code Generator Controller (Cerebras primary + automatic failover)
+// ⚡ Specialized Code Generator Controller (OpenRouter Muse Ember primary + automatic failover)
 const handleCodeGeneration = async (req, res) => {
   try {
-    const { prompt, service = "cerebras" } = req.body;
+    const { prompt, service = "openrouter" } = req.body;
 
     if (!prompt || !prompt.trim()) {
       return res.status(400).json({ error: "Prompt is required." });
@@ -129,10 +131,10 @@ const handleCodeGeneration = async (req, res) => {
   }
 };
 
-// 🐛 Code Debugger Controller (Llama primary + automatic failover)
+// 🐛 Code Debugger Controller (OpenRouter Nemotron primary + automatic failover)
 const handleDebugCode = async (req, res) => {
   try {
-    const { code, service = "llama" } = req.body;
+    const { code, service = "nemotron" } = req.body;
 
     if (!code || !code.trim()) {
       return res.status(400).json({ error: "Code input is required." });
@@ -194,11 +196,33 @@ const handleGenerationInternal = async ({
   });
 };
 
+// OpenRouter Decisions API (Perplexity Decider V1.3 — structured noul/choice/score evaluation)
+const handleOpenRouterDecision = async (req, res) => {
+  try {
+    const { state, questions, model } = req.body;
+    if (!state || !questions || typeof questions !== "object") {
+      return res.status(400).json({ error: "Both 'state' and 'questions' are required." });
+    }
+    const userConfigs = req.user?.id ? await getUserProviderConfigs(req.user.id) : {};
+    const result = await openrouterService.decide({
+      state,
+      questions,
+      apiKey: userConfigs?.openrouter?.apiKey,
+      model,
+    });
+    return res.status(200).json(result);
+  } catch (error) {
+    console.error("OpenRouter Decision Error:", error.message);
+    return res.status(500).json({ error: error.message || "Decision evaluation failed." });
+  }
+};
+
 module.exports = {
   handleGeneration,
   handleStreamGeneration,
   handleCodeGeneration,
   handleDebugCode,
+  handleOpenRouterDecision,
   handleTelemetry,
   handleGenerationInternal,
 };

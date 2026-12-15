@@ -1,16 +1,12 @@
 // src/controllers/keys.controller.js
 const userKeysService = require("../services/userKeys.service");
 const geminiService = require("../services/gemini.service");
-const cerebrasService = require("../services/cerebras.service");
 const openrouterService = require("../services/openrouter.service");
-const llamaService = require("../services/llama.service");
 const ollamaService = require("../services/ollama.service");
 
 const SERVICE_MAP = {
   gemini: geminiService,
-  cerebras: cerebrasService,
   openrouter: openrouterService,
-  llama: llamaService,
   ollama: ollamaService,
 };
 

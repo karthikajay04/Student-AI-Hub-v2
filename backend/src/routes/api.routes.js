@@ -29,6 +29,7 @@ router.post("/agent/chat", auth, aiLimiter, agentController.handleAgentChat);
 router.post("/code-agent/step", auth, aiLimiter, codeAgentController.handleCodeAgentStep);
 router.post("/codegen", auth, aiLimiter, aiController.handleCodeGeneration);
 router.post("/debug", auth, aiLimiter, aiController.handleDebugCode);
+router.post("/openrouter/decide", auth, aiLimiter, aiController.handleOpenRouterDecision);
 router.get("/telemetry", auth, aiController.handleTelemetry);
 
 // -------------------- DOCUMENT & VIDEO AI ROUTES (PROTECTED) --------------------

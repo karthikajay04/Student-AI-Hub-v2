@@ -1,7 +1,8 @@
 // src/services/agent.service.js
-const db = require("../db");
 const aiGateway = require("./aiGateway.service");
 const ragService = require("./rag.service");
+const roadmapController = require("../controllers/roadmap.controller");
+const notesController = require("../controllers/notes.controller");
 const { extractJSON } = require("../utils/structuredOutput");
 
 const AGENT_TOOLS_SPEC = `
@@ -61,16 +62,13 @@ async function executeTool(userId, toolName, args = {}) {
       }
 
       case "list_roadmap_items": {
-        const res = await db.query(
-          `SELECT id, title, notes FROM roadmap_items WHERE user_id = $1 ORDER BY created_at DESC LIMIT 10`,
-          [userId]
-        );
+        const rows = await roadmapController.listUserRoadmapItems(userId);
         return {
           ok: true,
           durationMs: Date.now() - startedAt,
-          summary: `Retrieved ${res.rows.length} roadmap items.`,
-          observation: res.rows.length
-            ? res.rows.map((r) => `- #${r.id}: ${r.title}`).join("\n")
+          summary: `Retrieved ${rows.length} roadmap items.`,
+          observation: rows.length
+            ? rows.map((r) => `- #${r.id}: ${r.title}`).join("\n")
             : "User has no roadmap items yet.",
         };
       }
@@ -78,39 +76,26 @@ async function executeTool(userId, toolName, args = {}) {
       case "create_roadmap_item": {
         const title = String(args.title || "").trim();
         const notes = String(args.notes || "").trim();
-        const subTasks = Array.isArray(args.subTasks) ? args.subTasks.map(String).slice(0, 8) : [];
+        const subTasks = Array.isArray(args.subTasks) ? args.subTasks.map(String).slice(0, 12) : [];
         if (!title) return { ok: false, durationMs: 0, summary: "Missing title", observation: "Title is required." };
 
-        const itemRes = await db.query(
-          `INSERT INTO roadmap_items (user_id, title, notes, expanded) VALUES ($1, $2, $3, TRUE) RETURNING id, title`,
-          [userId, title.slice(0, 255), notes]
-        );
-        const item = itemRes.rows[0];
-        for (const st of subTasks) {
-          await db.query(
-            `INSERT INTO roadmap_subtasks (item_id, text) VALUES ($1, $2)`,
-            [item.id, st.slice(0, 300)]
-          );
-        }
+        const item = await roadmapController.createUserRoadmapItem(userId, { title, notes, subTasks });
         return {
           ok: true,
           durationMs: Date.now() - startedAt,
-          summary: `Created roadmap item "${item.title}" with ${subTasks.length} subtasks.`,
-          observation: `Successfully created roadmap item #${item.id} ("${item.title}") with ${subTasks.length} subtasks.`,
+          summary: `Created roadmap item "${item.title}" with ${item.subTaskCount} subtasks.`,
+          observation: `Successfully created roadmap item #${item.id} ("${item.title}") with ${item.subTaskCount} subtasks.`,
         };
       }
 
       case "list_notes": {
-        const res = await db.query(
-          `SELECT id, title, content FROM notes WHERE user_id = $1 ORDER BY id DESC LIMIT 10`,
-          [userId]
-        );
+        const rows = await notesController.listUserNotes(userId);
         return {
           ok: true,
           durationMs: Date.now() - startedAt,
-          summary: `Retrieved ${res.rows.length} notes.`,
-          observation: res.rows.length
-            ? res.rows.map((n) => `- ${n.title}: ${n.content.slice(0, 140)}`).join("\n")
+          summary: `Retrieved ${rows.length} notes.`,
+          observation: rows.length
+            ? rows.map((n) => `- ${n.title}: ${n.content.slice(0, 140)}`).join("\n")
             : "User has no saved notes yet.",
         };
       }
@@ -119,15 +104,12 @@ async function executeTool(userId, toolName, args = {}) {
         const title = String(args.title || "AI Study Note").trim();
         const content = String(args.content || "").trim();
         if (!content) return { ok: false, durationMs: 0, summary: "Missing content", observation: "Content is required." };
-        const res = await db.query(
-          `INSERT INTO notes (user_id, title, content) VALUES ($1, $2, $3) RETURNING id, title`,
-          [userId, title.slice(0, 255), content]
-        );
+        const saved = await notesController.createUserNote(userId, { title, content });
         return {
           ok: true,
           durationMs: Date.now() - startedAt,
-          summary: `Saved note "${res.rows[0].title}".`,
-          observation: `Successfully saved note #${res.rows[0].id} titled "${res.rows[0].title}".`,
+          summary: `Saved note "${saved.title}".`,
+          observation: `Successfully saved note #${saved.id} titled "${saved.title}".`,
         };
       }
 

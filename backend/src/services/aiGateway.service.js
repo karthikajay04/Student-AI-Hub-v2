@@ -1,22 +1,21 @@
 // src/services/aiGateway.service.js
 const crypto = require("crypto");
 const geminiService = require("./gemini.service");
-const cerebrasService = require("./cerebras.service");
 const openrouterService = require("./openrouter.service");
-const llamaService = require("./llama.service");
 const ollamaService = require("./ollama.service");
 const { logTelemetry } = require("./telemetry.service");
 const { getUserProviderConfigs } = require("./userKeys.service");
 
 const PROVIDERS = {
   gemini: geminiService,
-  cerebras: cerebrasService,
   openrouter: openrouterService,
-  llama: llamaService,
+  nemotron: openrouterService.nemotronProvider,
+  gemma4: openrouterService.gemma4Provider,
   ollama: ollamaService,
 };
 
-const DEFAULT_FALLBACK_ORDER = ["gemini", "cerebras", "openrouter", "llama", "ollama"];
+const OPENROUTER_FAMILY = new Set(["openrouter", "nemotron", "gemma4"]);
+const DEFAULT_FALLBACK_ORDER = ["gemini", "openrouter", "nemotron", "gemma4", "ollama"];
 const PROVIDER_TIMEOUT_MS = Number(process.env.AI_TIMEOUT_MS || 25000);
 
 // ----------------- Circuit Breaker State -----------------
@@ -60,19 +59,31 @@ function recordFailure(provider, errMsg) {
   }
 }
 
+function getEffectiveProviderOpts(provider, userConfigs = {}) {
+  if (OPENROUTER_FAMILY.has(provider)) {
+    const orCfg = userConfigs?.openrouter || {};
+    // Only apply user's custom OpenRouter model override to the generic "openrouter" slot,
+    // so explicitly choosing "nemotron" or "gemma4" always hits that specific free model.
+    return {
+      apiKey: orCfg.apiKey,
+      model: provider === "openrouter" ? orCfg.model : undefined,
+    };
+  }
+  return userConfigs?.[provider] || {};
+}
+
 function isProviderConfigured(provider, userConfigs = {}) {
-  if (userConfigs?.[provider]?.apiKey || userConfigs?.[provider]?.host) {
+  const effective = getEffectiveProviderOpts(provider, userConfigs);
+  if (effective?.apiKey || effective?.host) {
     return true;
   }
   switch (provider) {
     case "gemini":
       return Boolean(process.env.GEMINI_API_KEY);
-    case "cerebras":
-      return Boolean(process.env.CEREBRAS_API_KEY);
     case "openrouter":
+    case "nemotron":
+    case "gemma4":
       return Boolean(process.env.OPENROUTER_API_KEY);
-    case "llama":
-      return Boolean(process.env.HF_TOKEN);
     case "ollama":
       return Boolean(process.env.OLLAMA_HOST || process.env.NODE_ENV !== "production");
     default:
@@ -206,7 +217,7 @@ async function generate({
 
   for (const providerName of chain) {
     const provider = PROVIDERS[providerName];
-    const providerOpts = userConfigs[providerName] || {};
+    const providerOpts = getEffectiveProviderOpts(providerName, userConfigs);
     try {
       const result = await withTimeout(
         provider.generate(prompt, systemPrompt, providerOpts),
@@ -304,7 +315,7 @@ async function* generateStream({
 
   for (const providerName of chain) {
     const provider = PROVIDERS[providerName];
-    const providerOpts = userConfigs[providerName] || {};
+    const providerOpts = getEffectiveProviderOpts(providerName, userConfigs);
     let fullText = "";
     let ttftMs = null;
 

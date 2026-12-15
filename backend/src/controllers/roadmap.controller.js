@@ -21,6 +21,55 @@ function getMemList(userId) {
   return memItems.get(userId);
 }
 
+// Shared helpers used by both REST routes and AI Agent tools (Postgres + offline fallback)
+exports.listUserRoadmapItems = async (userId) => {
+  try {
+    const res = await db.query(
+      `SELECT id, title, notes FROM roadmap_items WHERE user_id = $1 ORDER BY created_at DESC LIMIT 10`,
+      [userId]
+    );
+    return res.rows;
+  } catch {
+    return getMemList(userId).slice(0, 10);
+  }
+};
+
+exports.createUserRoadmapItem = async (userId, { title, notes = "", subTasks = [] }) => {
+  const cleanTitle = String(title || "").trim().slice(0, 255);
+  const cleanNotes = String(notes || "").trim();
+  const cleanSubTasks = Array.isArray(subTasks) ? subTasks.map((s) => String(s).slice(0, 300)).slice(0, 12) : [];
+
+  try {
+    const itemRes = await db.query(
+      `INSERT INTO roadmap_items (user_id, title, notes, expanded) VALUES ($1, $2, $3, TRUE) RETURNING id, title`,
+      [userId, cleanTitle, cleanNotes]
+    );
+    const item = itemRes.rows[0];
+    for (const st of cleanSubTasks) {
+      await db.query(`INSERT INTO roadmap_subtasks (item_id, text) VALUES ($1, $2)`, [item.id, st]);
+    }
+    return { id: item.id, title: item.title, subTaskCount: cleanSubTasks.length };
+  } catch {
+    const itemId = `mem-rm-${memItemSeq++}`;
+    const item = {
+      id: itemId,
+      user_id: userId,
+      title: cleanTitle,
+      notes: cleanNotes,
+      expanded: true,
+      created_at: new Date().toISOString(),
+      subTasks: cleanSubTasks.map((text) => ({
+        id: `mem-sub-${memSubSeq++}`,
+        item_id: itemId,
+        text,
+        completed: false,
+      })),
+    };
+    getMemList(userId).unshift(item);
+    return { id: item.id, title: item.title, subTaskCount: cleanSubTasks.length };
+  }
+};
+
 // ------------------ ADD MAIN ITEM ------------------
 exports.addItem = async (req, res) => {
   const { title } = req.body || {};

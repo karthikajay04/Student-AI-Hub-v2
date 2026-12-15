@@ -37,10 +37,10 @@ flowchart LR
     API --> SO["Schema-Validated JSON Extractor\n(Auto-Repair Retries)"]
     API --> VAULT["BYOK Key Vault\n(AES-256-GCM Encrypted Per-User Keys)"]
 
-    GW --> P1["Google Gemini"]
-    GW --> P2["Cerebras"]
-    GW --> P3["OpenRouter / Llama"]
-    GW --> P4["OpenAI"]
+    GW --> P1["Google Gemini 2.0"]
+    GW --> P2["OpenRouter: Meta Muse Ember 1.1"]
+    GW --> P3["OpenRouter: NVIDIA Nemotron 3.5"]
+    GW --> P4["OpenRouter: Google Gemma 4 26B"]
     GW --> P5["Local Ollama"]
 
     RAG --> PG["PostgreSQL 16 + pgvector + tsvector\n(Automatic In-Memory Fallback Offline)"]
@@ -57,12 +57,12 @@ flowchart LR
 ## Core Platform Capabilities
 
 - **Resilient Multi-LLM Gateway (`aiGateway.service.js`)**
-  - Automatic provider failover across **Gemini, Cerebras, OpenRouter/Llama, OpenAI, and Local Ollama**.
+  - Automatic provider failover across **Google Gemini 2.0, OpenRouter Free Suite (`meta/muse-ember-1.1:free`, `nvidia/nemotron-3.5-super-vl:free`, `google/gemma-4-26b-a4b-it:free`), and Local Ollama**—plus **Perplexity Decider V1.3 (`perplexity/pplx-decider-v1.3:free`)** via OpenRouter's structured Decisions API (`POST /api/openrouter/decide`).
   - Per-provider **Circuit Breaker** (trips for 60s after 3 consecutive server/network failures; BYOK `401/403` user-key auth errors are isolated so one bad user key never poisons shared provider health).
   - **User-Scoped LRU Cache** keyed by `userId + modelOverride + prompt` to prevent cross-tenant cache leaks while eliminating redundant token spend.
   - **Real-Time SSE Token Streaming** with client `AbortController` cancellation and backend `req.on("close")` stream teardown.
 - **Bring Your Own Key (BYOK) Encrypted Vault (`userKeys.service.js`, `crypto.js`)**
-  - Users can configure and manage their own Gemini, Cerebras, OpenRouter, OpenAI, or Ollama keys directly from the Profile drawer.
+  - Users can configure and manage their own **Gemini, OpenRouter (unlocking Muse Ember, Nemotron 3.5, Gemma 4, and Decider V1.3), or Local Ollama** keys directly from the Profile drawer.
   - Keys are encrypted at rest with **AES-256-GCM** (random IV + authenticated tag) derived via scrypt, decrypted only in-memory at request time, and never returned in plaintext to the frontend.
 - **Zero-Config Offline Fallback**
   - Every stateful backend service (Auth, Keys, Hybrid RAG, Roadmaps, Notes, Interview Prep, TeamSpace, Telemetry) gracefully falls back to an in-memory store when PostgreSQL is unavailable, allowing instant local evaluation out of the box.
@@ -142,7 +142,7 @@ flowchart LR
 
 - **Frontend:** React 19, Vite 7, Tailwind CSS v4, React Router v7, Zustand, Socket.IO Client, Lucide Icons, React Markdown, React Syntax Highlighter, Motion / GSAP
 - **Backend:** Node.js, Express 4, Socket.IO 4, PostgreSQL 16 (`pg` + `pgvector`), Multer, `pdf-parse`, `youtube-transcript`, `helmet`, `express-rate-limit`, `jsonwebtoken`, `bcrypt`, `googleapis`
-- **AI Providers:** Google Generative AI (`@google/generative-ai`), Cerebras Cloud SDK (`@cerebras/cerebras_cloud_sdk`), OpenAI / OpenRouter (`openai`), Ollama (`ollama`)
+- **AI Providers:** Google Generative AI (`@google/generative-ai`), OpenRouter Chat Completions + Decisions API (`meta/muse-ember-1.1:free`, `nvidia/nemotron-3.5-super-vl:free`, `google/gemma-4-26b-a4b-it:free`, `perplexity/pplx-decider-v1.3:free`), Ollama (`ollama`)
 - **Infrastructure:** Docker Compose (`pgvector/pgvector:pg16`)
 
 ---
@@ -204,6 +204,7 @@ All protected endpoints require `Authorization: Bearer <token>`.
 | `/api/agent/chat` | ReAct tool-calling agent with SSE streaming and RAG/Roadmap/Notes tools |
 | `/api/code-agent/step` | Permission-gated local repository coding agent step execution |
 | `/api/codegen`, `/api/debug` | Standalone code generation and debugging |
+| `/api/openrouter/decide` | Structured `noul` / `choice` / `score` evaluations via Perplexity Decider V1.3 |
 | `/api/rag` | Document ingestion, Hybrid RAG query (`pgvector` + FTS + RRF), flashcards, quiz |
 | `/api/analyze-resume`, `/api/summarize-text`, `/api/summarize-video` | Resume/JD ATS analysis, PDF/text summarization, YouTube transcript summarization |
 | `/api/roadmap`, `/api/notes`, `/api/history` | AI study roadmaps, subtasks, notes, and per-tool execution history |
@@ -218,7 +219,7 @@ All protected endpoints require `Authorization: Bearer <token>`.
 ### Prerequisites
 - **Node.js 18+** and **npm**
 - **Docker** (optional — if skipped, the backend automatically runs in zero-config in-memory mode)
-- At least one AI provider API key (e.g., Gemini, Cerebras, OpenRouter, OpenAI, or local Ollama — configurable in `.env` or via the in-app **BYOK Key Manager**)
+- At least one AI provider API key (e.g., **Gemini, OpenRouter, or local Ollama** — configurable in `.env` or via the in-app **BYOK Key Manager**)
 
 ### 1. Clone the Repository
 ```bash
@@ -265,9 +266,8 @@ Open `http://localhost:5173` in your browser.
 | `JWT_SECRET` | Yes | Strong secret used for JWT signing and BYOK key derivation |
 | `ALLOWED_ORIGINS` | No | Comma-separated CORS allowlist (default includes `http://localhost:5173`) |
 | `GEMINI_API_KEY` | Optional | Google Gemini API key (or configure per-user via BYOK) |
-| `CEREBRAS_API_KEY` | Optional | Cerebras Cloud API key |
-| `OPENROUTER_API_KEY` | Optional | OpenRouter API key |
-| `OPENAI_API_KEY` | Optional | OpenAI API key |
+| `OPENROUTER_API_KEY` | Optional | OpenRouter API key (unlocks Muse Ember, Nemotron 3.5, Gemma 4 & Decider V1.3) |
+| `OPENROUTER_MODEL` | Optional | Default OpenRouter model override (default: `meta/muse-ember-1.1:free`) |
 | `OLLAMA_HOST` | Optional | Local Ollama endpoint (default: `http://localhost:11434`) |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | Optional | Google OAuth 2.0 credentials |
 | `GOOGLE_REDIRECT_URI` / `GOOGLE_AUTH_REDIRECT` | Optional | OAuth backend callback & frontend redirect URLs |

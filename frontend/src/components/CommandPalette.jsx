@@ -23,7 +23,7 @@ const COMMANDS = [
   { id: "resume", title: "Resume Studio", subtitle: "ATS JD analyzer + live editable PDF/MD resume builder", path: "/tools/resumeanalyzer", icon: FileText, tag: "04" },
   { id: "planner", title: "Study Planner", subtitle: "Roadmaps, notes/to-do & focus timer", path: "/tools/study-planner", icon: CalendarCheck, tag: "05" },
   { id: "telemetry", title: "AI Gateway & Telemetry", subtitle: "TTFT, p95 latency, cache & circuit breakers", path: "/tools/telemetry", icon: Activity, tag: "06" },
-  { id: "profile", title: "Profile & API Keys", subtitle: "Encrypted Gemini, Cerebras, OpenRouter & Ollama keys", path: "/profile", icon: KeyRound, tag: "Key" },
+  { id: "profile", title: "Profile & API Keys", subtitle: "Encrypted Gemini, OpenRouter & Ollama keys", path: "/profile", icon: KeyRound, tag: "Key" },
 ];
 
 export default function CommandPalette() {

@@ -8,7 +8,7 @@ const PILLARS = [
   {
     icon: Cpu,
     title: "Resilient Multi-LLM Gateway",
-    body: "Automatic failover across Gemini, Cerebras, OpenRouter, OpenAI, and local Ollama with per-provider circuit breakers and user-scoped LRU caching.",
+    body: "Automatic failover across Gemini, OpenRouter (Muse Ember, Nemotron 3.5, Gemma 4), and local Ollama with per-provider circuit breakers and user-scoped LRU caching.",
   },
   {
     icon: Database,

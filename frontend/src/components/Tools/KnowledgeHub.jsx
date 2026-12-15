@@ -336,9 +336,9 @@ export default function KnowledgeHub() {
           className="h-7 bg-[#121214] border border-white/[0.08] rounded-md px-2.5 text-[12px] text-[#ededed] focus:outline-none focus:border-[#3b82f6]"
         >
           <option value="gemini">Gemini 2.0</option>
-          <option value="cerebras">Cerebras</option>
-          <option value="openrouter">OpenRouter</option>
-          <option value="llama">Llama 3</option>
+          <option value="openrouter">Meta Muse Ember (Free)</option>
+          <option value="nemotron">NVIDIA Nemotron 3.5 (Free)</option>
+          <option value="gemma4">Google Gemma 4 26B (Free)</option>
           <option value="ollama">Ollama</option>
         </select>
       }

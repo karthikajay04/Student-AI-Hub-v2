@@ -9,6 +9,35 @@ function getMemNotes(userId) {
   return memNotes.get(userId);
 }
 
+// Shared helpers used by AI Agent tools (Postgres + offline fallback)
+exports.listUserNotes = async (userId) => {
+  try {
+    const result = await db.query(
+      "SELECT id, title, content FROM notes WHERE user_id = $1 ORDER BY id DESC LIMIT 10",
+      [userId]
+    );
+    return result.rows;
+  } catch {
+    return getMemNotes(userId).slice(0, 10);
+  }
+};
+
+exports.createUserNote = async (userId, { title, content }) => {
+  const cleanTitle = String(title || "AI Study Note").trim().slice(0, 255);
+  const cleanContent = String(content || "").trim();
+  try {
+    const result = await db.query(
+      `INSERT INTO notes (user_id, title, content) VALUES ($1, $2, $3) RETURNING id, title, content`,
+      [userId, cleanTitle, cleanContent]
+    );
+    return result.rows[0];
+  } catch {
+    const note = { id: `mem-note-${memNoteSeq++}`, title: cleanTitle, content: cleanContent };
+    getMemNotes(userId).unshift(note);
+    return note;
+  }
+};
+
 // GET all notes for logged-in user
 exports.getNotes = async (req, res) => {
   try {
