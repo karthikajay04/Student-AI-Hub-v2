@@ -37,6 +37,12 @@ A full-stack **Applied-AI Engineering, Interview Preparation, and Real-Time Coll
 
 ## Screenshots Gallery
 
+### Landing Page (5-Layer Isometric Core) & 3D Login
+
+| Landing Page (`/`) — 5-Layer Isometric Architecture | 3D Spline Login (`/login`) — Google OAuth & 1-Click Demo |
+| :---: | :---: |
+| ![Landing Page Architecture](docs/screenshots/00b-landing-architecture.png) | ![3D Login Page](docs/screenshots/00c-login-3d.png) |
+
 ### Workbench Directory & AI Agent
 
 | Multi-Tool AI Workbench (`/tools`) | AI Agent (Streaming ReAct + Dark Code Blocks) |
