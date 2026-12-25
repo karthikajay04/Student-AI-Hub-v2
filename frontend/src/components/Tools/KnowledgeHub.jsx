@@ -35,7 +35,7 @@ export default function KnowledgeHub() {
   const saved = loadSavedRagState();
   const [activeTab, setActiveTab] = useState("rag");
   const [historyOpen, setHistoryOpen] = useState(false);
-  const [service, setService] = useState("gemini");
+  const [service, setService] = useState("nemotron");
 
   const [documents, setDocuments] = useState([]);
   const [docsError, setDocsError] = useState("");

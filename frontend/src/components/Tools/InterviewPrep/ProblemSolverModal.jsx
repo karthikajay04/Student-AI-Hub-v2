@@ -35,7 +35,7 @@ export default function ProblemSolverModal({
   onClose,
   moduleId,
   problem,
-  service = "gemini",
+  service = "nemotron",
   onVerifiedSuccess,
 }) {
   const [language, setLanguage] = useState("javascript");

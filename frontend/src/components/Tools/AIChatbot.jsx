@@ -244,7 +244,7 @@ function loadSavedMessages() {
 
 export default function AIChatbot() {
   const [mode, setMode] = useState("agent");
-  const [selectedService, setSelectedService] = useState("gemini");
+  const [selectedService, setSelectedService] = useState("nemotron");
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);

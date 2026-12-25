@@ -15,7 +15,7 @@ const PROVIDERS = {
 };
 
 const OPENROUTER_FAMILY = new Set(["openrouter", "nemotron", "gemma4"]);
-const DEFAULT_FALLBACK_ORDER = ["gemini", "openrouter", "nemotron", "gemma4", "ollama"];
+const DEFAULT_FALLBACK_ORDER = ["nemotron", "openrouter", "gemini", "gemma4", "ollama"];
 const PROVIDER_TIMEOUT_MS = Number(process.env.AI_TIMEOUT_MS || 25000);
 
 // ----------------- Circuit Breaker State -----------------
@@ -151,7 +151,7 @@ function withTimeout(promise, ms, label) {
 }
 
 function buildProviderChain(preferred, userConfigs = {}) {
-  const primary = PROVIDERS[preferred] ? preferred : "gemini";
+  const primary = PROVIDERS[preferred] ? preferred : "nemotron";
   const ordered = [primary, ...DEFAULT_FALLBACK_ORDER.filter((p) => p !== primary)];
   // Prioritize configured providers (user BYOK or server .env) whose circuit is closed
   const ready = ordered.filter(
@@ -167,7 +167,7 @@ function buildProviderChain(preferred, userConfigs = {}) {
 async function generate({
   prompt,
   systemPrompt = "",
-  service = "gemini",
+  service = "nemotron",
   userId = null,
   endpoint = "generate",
   useCache = true,
@@ -176,7 +176,7 @@ async function generate({
     throw new Error("Prompt is required.");
   }
 
-  const requestedProvider = PROVIDERS[service] ? service : "gemini";
+  const requestedProvider = PROVIDERS[service] ? service : "nemotron";
   const startedAt = Date.now();
   const userConfigs = userId ? await getUserProviderConfigs(userId) : {};
   const requestedModel = userConfigs?.[requestedProvider]?.modelOverride || "";
@@ -299,7 +299,7 @@ async function generate({
 async function* generateStream({
   prompt,
   systemPrompt = "",
-  service = "gemini",
+  service = "nemotron",
   userId = null,
   endpoint = "generate_stream",
 }) {
@@ -307,7 +307,7 @@ async function* generateStream({
     throw new Error("Prompt is required.");
   }
 
-  const requestedProvider = PROVIDERS[service] ? service : "gemini";
+  const requestedProvider = PROVIDERS[service] ? service : "nemotron";
   const startedAt = Date.now();
   const userConfigs = userId ? await getUserProviderConfigs(userId) : {};
   const chain = buildProviderChain(requestedProvider, userConfigs);

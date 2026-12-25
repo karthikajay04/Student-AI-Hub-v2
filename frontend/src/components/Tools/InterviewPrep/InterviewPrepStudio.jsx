@@ -18,7 +18,7 @@ const ROLES = ["SDE-1", "Backend Engineer", "Full-Stack Engineer", "AI Engineer"
 
 export default function InterviewPrepStudio() {
   const [activeTab, setActiveTab] = useState("sheets");
-  const [service, setService] = useState("gemini");
+  const [service, setService] = useState("nemotron");
   const [selectedCompany, setSelectedCompany] = useState("amazon");
   const [selectedRole, setSelectedRole] = useState("SDE-1");
   const [selectedMode, setSelectedMode] = useState("dsa");

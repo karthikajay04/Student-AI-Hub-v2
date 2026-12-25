@@ -14,7 +14,7 @@ export default function RoadmapDeveloper() {
   const [items, setItems] = useState([]);
   const [newTitle, setNewTitle] = useState("");
   const [subInputs, setSubInputs] = useState({});
-  const [service, setService] = useState("gemini");
+  const [service, setService] = useState("nemotron");
   const [loading, setLoading] = useState(true);
   const [generatingId, setGeneratingId] = useState(null);
   const [error, setError] = useState("");

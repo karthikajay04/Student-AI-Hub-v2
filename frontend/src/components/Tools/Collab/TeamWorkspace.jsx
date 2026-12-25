@@ -42,7 +42,7 @@ export default function TeamWorkspace() {
   const [workspace, setWorkspace] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [service, setService] = useState("gemini");
+  const [service, setService] = useState("nemotron");
 
   // Realtime Socket.IO state
   const [onlineUsers, setOnlineUsers] = useState([]);

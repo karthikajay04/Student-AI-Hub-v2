@@ -75,7 +75,7 @@ function detectLanguage(path = "") {
 
 export default function CodeStudio() {
   const [studioTab, setStudioTab] = useState("agent"); // 'agent' | 'snippet'
-  const [service, setService] = useState("gemini");
+  const [service, setService] = useState("nemotron");
   const [historyOpen, setHistoryOpen] = useState(false);
   const history = useToolHistory("code");
 

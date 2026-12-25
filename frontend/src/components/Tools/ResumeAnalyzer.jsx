@@ -112,7 +112,7 @@ export default function ResumeAnalyzer() {
   const [file, setFile] = useState(null);
   const [resumeText, setResumeText] = useState("");
   const [jobDescription, setJobDescription] = useState("");
-  const [service, setService] = useState("gemini");
+  const [service, setService] = useState("nemotron");
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
