@@ -27,10 +27,10 @@ import { downloadMarkdown } from "../../../utils/exportReport";
 
 const ROLES = ["Owner", "Tech Lead", "Frontend", "Backend", "AI/ML", "Designer", "Member"];
 const KANBAN_COLS = [
-  { id: "todo", label: "To do", accent: "border-t-white/25" },
-  { id: "in_progress", label: "In progress", accent: "border-t-[#3b82f6]" },
-  { id: "review", label: "Review", accent: "border-t-[#e5a84b]" },
-  { id: "done", label: "Done", accent: "border-t-[#4cc38a]" },
+  { id: "todo", label: "To do", accent: "border-t-[#74716c]" },
+  { id: "in_progress", label: "In progress", accent: "border-t-[#ff7a2f]" },
+  { id: "review", label: "Review", accent: "border-t-[#d97706]" },
+  { id: "done", label: "Done", accent: "border-t-[#16a34a]" },
 ];
 
 export default function TeamWorkspace() {

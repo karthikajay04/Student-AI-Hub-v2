@@ -1,8 +1,13 @@
 import axios from "axios";
 import { useAuth } from "./store/auth";
 
-export const API_BASE_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:5001";
+const rawApiUrl = (import.meta.env.VITE_API_URL || "http://localhost:5001")
+  .trim()
+  .replace(/\/+$/, "");
+
+export const API_BASE_URL = /^https?:\/\//i.test(rawApiUrl)
+  ? rawApiUrl
+  : `https://${rawApiUrl}`;
 
 export function getAuthToken() {
   return useAuth.getState().token || localStorage.getItem("token") || null;

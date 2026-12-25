@@ -4,9 +4,9 @@ import { useAuth } from "@/store/auth";
 export default function ProtectedRoute({ children }: { children: JSX.Element }) {
   const isLogin = useAuth((s) => s.isLogin);
 
-  // ❌ NOT logged in → send to home page
+  // Not logged in → send to login page
   if (!isLogin) {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/login" replace />;
   }
 
   // ✔ Logged in → allow access

@@ -52,8 +52,8 @@ function CodeBlock({ inline, className, children, ...props }) {
   }
 
   return (
-    <div className="my-3 rounded-[10px] overflow-hidden border border-white/[0.08] bg-[#0f0f10]">
-      <div className="flex items-center justify-between px-3 h-8 bg-[#19191b] border-b border-white/[0.08] font-mono text-[12px] text-[#85858b]">
+    <div className="code-block-dark my-3 rounded-[10px] overflow-hidden border border-[#2c2b29] bg-[#171717]">
+      <div className="flex items-center justify-between px-3 h-8 bg-[#22211f] border-b border-white/10 font-mono text-[12px] text-[#a8a29e]">
         <span>{match[1]}</span>
         <button
           type="button"
@@ -62,7 +62,7 @@ function CodeBlock({ inline, className, children, ...props }) {
             setCopied(true);
             setTimeout(() => setCopied(false), 1500);
           }}
-          className="inline-flex items-center gap-1.5 text-[#a1a1a6] hover:text-[#ededed] transition-colors duration-150"
+          className="inline-flex items-center gap-1.5 text-[#d6d3d1] hover:text-white transition-colors duration-150"
         >
           {copied ? (
             <Check className="w-3.5 h-3.5 stroke-[1.5] text-[#4cc38a]" />
@@ -106,10 +106,10 @@ const MessageBubble = memo(function MessageBubble({ msg, isLastBot, isLoading, o
       )}
 
       <div
-        className={`max-w-[78%] rounded-[12px] px-4 py-3 text-[14px] leading-[22px] ${
+        className={`max-w-[78%] rounded-2xl px-4 py-3 text-[14px] leading-[22px] ${
           msg.sender === "user"
-            ? "bg-[#232325] border border-white/[0.1] text-[#ededed] whitespace-pre-wrap"
-            : "bg-[#141415] border border-white/[0.08] text-[#ededed]"
+            ? "paper-btn-ink whitespace-pre-wrap"
+            : "bg-white border border-[#d9d6d0] text-[#171717] shadow-[0_8px_24px_-20px_rgba(90,78,62,0.28)]"
         }`}
       >
         {msg.trace && msg.trace.length > 0 && (

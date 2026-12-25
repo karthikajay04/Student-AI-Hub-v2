@@ -37,8 +37,8 @@ kbd,
 
 /* ============================================================================
    Warm Paper Theme (.paper-theme) — Syntra palette (#f8f7f3 / #171717 / #ff7a2f)
-   Applied to TeamSpace & Interview Prep Studio so every card, subview, and
-   modal renders cleanly on warm paper without altering dark Obsidian tools.
+   Applied across all tool workspaces so every card, subview, markdown block,
+   input, and modal renders natively on Warm Paper with crisp contrast.
    ============================================================================ */
 .paper-theme {
   color: #171717;
@@ -48,20 +48,21 @@ kbd,
 /* Canvas & surface remapping */
 .paper-theme .bg-\[\#09090a\],
 .paper-theme .bg-\[\#0c0c0d\],
-.paper-theme .bg-\[\#0f0f10\],
-.paper-theme .bg-\[\#141415\],
-.paper-theme .bg-\[\#141416\] {
+.paper-theme .bg-\[\#0f0f10\] {
   background-color: #f8f7f3 !important;
 }
 
 .paper-theme .bg-\[\#121214\],
+.paper-theme .bg-\[\#141415\],
+.paper-theme .bg-\[\#141416\],
 .paper-theme .bg-\[\#19191b\],
 .paper-theme .bg-\[\#1a1a1d\] {
-  background-color: rgba(255, 255, 255, 0.9) !important;
+  background-color: rgba(255, 255, 255, 0.94) !important;
   box-shadow: 0 10px 28px -22px rgba(90, 78, 62, 0.25);
 }
 
 .paper-theme .bg-\[\#232325\],
+.paper-theme .bg-white\/\[0\.03\],
 .paper-theme .bg-white\/\[0\.04\],
 .paper-theme .bg-white\/\[0\.05\],
 .paper-theme .bg-white\/\[0\.06\],
@@ -71,13 +72,32 @@ kbd,
 
 .paper-theme .hover\:bg-\[\#232325\]:hover,
 .paper-theme .hover\:bg-\[\#19191b\]:hover,
+.paper-theme .hover\:bg-white\/\[0\.03\]:hover,
 .paper-theme .hover\:bg-white\/\[0\.04\]:hover,
 .paper-theme .hover\:bg-white\/\[0\.05\]:hover,
-.paper-theme .hover\:bg-white\/\[0\.06\]:hover {
+.paper-theme .hover\:bg-white\/\[0\.06\]:hover,
+.paper-theme .hover\:bg-white\/\[0\.1\]:hover {
   background-color: #ffffff !important;
 }
 
+/* Clean inputs, textareas & selects on Warm Paper */
+.paper-theme input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+.paper-theme textarea,
+.paper-theme select {
+  background-color: #ffffff !important;
+  color: #171717 !important;
+  border-color: #d9d6d0 !important;
+}
+
+.paper-theme input:focus,
+.paper-theme textarea:focus,
+.paper-theme select:focus {
+  border-color: #ff7a2f !important;
+  outline: none;
+}
+
 /* Borders */
+.paper-theme .border-white\/\[0\.04\],
 .paper-theme .border-white\/\[0\.06\],
 .paper-theme .border-white\/\[0\.07\],
 .paper-theme .border-white\/\[0\.08\],
@@ -92,7 +112,7 @@ kbd,
 .paper-theme .divide-white\/\[0\.06\] > :not(:last-child),
 .paper-theme .divide-white\/\[0\.07\] > :not(:last-child),
 .paper-theme .divide-white\/\[0\.08\] > :not(:last-child) {
-  border-color: #d9d6d0 !important;
+  border-color: #e5e2dc !important;
 }
 
 /* Typography */
@@ -101,7 +121,10 @@ kbd,
   color: #171717 !important;
 }
 
-.paper-theme .text-\[\#a1a1a6\],
+.paper-theme .text-\[\#a1a1a6\] {
+  color: #57534e !important;
+}
+
 .paper-theme .text-\[\#85858b\],
 .paper-theme .text-\[\#6e6e73\],
 .paper-theme .text-\[\#55555c\] {
@@ -112,6 +135,55 @@ kbd,
 .paper-theme .placeholder-\[\#85858b\]::placeholder,
 .paper-theme .placeholder-\[\#55555c\]::placeholder {
   color: #9a958d !important;
+}
+
+/* Readable status colors on Warm Paper */
+.paper-theme .text-\[\#4cc38a\] {
+  color: #15803d !important;
+}
+
+.paper-theme .text-\[\#e5a84b\] {
+  color: #b45309 !important;
+}
+
+.paper-theme .text-\[\#e5484d\] {
+  color: #dc2626 !important;
+}
+
+.paper-theme .text-\[\#93c5fd\] {
+  color: #ea580c !important;
+}
+
+/* Fix prose-invert markdown contrast on light Warm Paper */
+.paper-theme .prose,
+.paper-theme .prose-invert {
+  color: #44403c !important;
+}
+
+.paper-theme .prose-invert h1,
+.paper-theme .prose-invert h2,
+.paper-theme .prose-invert h3,
+.paper-theme .prose-invert h4,
+.paper-theme .prose-invert strong,
+.paper-theme .prose-invert b {
+  color: #171717 !important;
+}
+
+.paper-theme .prose-invert a {
+  color: #ea580c !important;
+}
+
+.paper-theme .prose-invert blockquote {
+  border-left-color: #ff7a2f !important;
+  color: #57534e !important;
+}
+
+.paper-theme .prose-invert :not(pre) > code {
+  background-color: #f1efe9 !important;
+  color: #171717 !important;
+  border: 1px solid #d9d6d0;
+  border-radius: 4px;
+  padding: 1px 5px;
 }
 
 /* Primary & accent buttons */
@@ -164,10 +236,17 @@ kbd,
   background-color: #ff7a2f !important;
 }
 
-/* Preserve dark code editor surfaces inside ProblemSolverModal & InterviewRoom */
+/* Preserve dark code editor & syntax-highlighted code surfaces */
 .paper-theme .code-surface,
+.paper-theme .code-block-dark,
 .paper-theme pre {
   background-color: #171717 !important;
   color: #f8f7f3 !important;
   border-color: #2c2b29 !important;
+}
+
+.paper-theme .code-surface *,
+.paper-theme .code-block-dark pre,
+.paper-theme pre code {
+  color: inherit;
 }

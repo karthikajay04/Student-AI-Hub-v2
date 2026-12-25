@@ -131,7 +131,7 @@ export default function CollabHub() {
               onChange={(e) => setSearch(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && loadFeed()}
               placeholder="Search stack, role, or idea..."
-              className="h-8 bg-[#121214] border border-white/[0.08] focus:border-[#3b82f6] rounded-md pl-8 pr-3 text-xs text-[#ededed] placeholder-[#6e6e73] focus:outline-none transition-colors duration-150"
+              className="h-9 w-full sm:w-72 bg-white border border-[#d9d6d0] focus:border-[#ff7a2f] rounded-xl pl-8 pr-3 text-xs text-[#171717] placeholder-[#9a958d] focus:outline-none transition-colors duration-150"
             />
           </div>
           <div className="flex flex-wrap gap-1">
@@ -139,10 +139,10 @@ export default function CollabHub() {
               <button
                 key={c}
                 onClick={() => setCategory(c)}
-                className={`h-7 px-2.5 rounded-md text-xs font-medium capitalize transition-colors duration-150 ${
+                className={`h-8 px-3 rounded-full text-xs font-medium capitalize transition-colors duration-150 ${
                   category === c
-                    ? "bg-[#232325] text-[#ededed] border border-white/[0.14]"
-                    : "bg-transparent text-[#85858b] border border-white/[0.07] hover:text-[#ededed]"
+                    ? "paper-btn-ink"
+                    : "bg-white text-[#74716c] border border-[#d9d6d0] hover:text-[#171717]"
                 }`}
               >
                 {c}
@@ -306,7 +306,7 @@ export default function CollabHub() {
 
       {showCreate && (
         <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#171717]/35 backdrop-blur-[2px] flex items-center justify-center p-4"
           onClick={() => setShowCreate(false)}
         >
           <form
@@ -390,7 +390,7 @@ export default function CollabHub() {
 
       {joinTarget && (
         <div
-          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-[#171717]/35 backdrop-blur-[2px] flex items-center justify-center p-4"
           onClick={() => setJoinTarget(null)}
         >
           <form

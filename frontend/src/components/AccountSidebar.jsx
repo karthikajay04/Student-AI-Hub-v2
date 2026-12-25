@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
   User,
@@ -91,96 +92,98 @@ export default function AccountSidebar({ inline = false, open: controlledOpen, o
         </button>
       )}
 
-      {open && (
-        <div
-          className="fixed inset-0 z-[5002] bg-[#171717]/30 backdrop-blur-[2px] flex justify-end"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Account menu"
-          onClick={() => setOpen(false)}
-        >
-          <aside
-            className="w-[280px] h-full bg-[#f8f7f3] border-l border-[#d9d6d0] flex flex-col justify-between shadow-2xl"
-            style={{ fontFamily: "'Onest', 'IBM Plex Sans', sans-serif" }}
-            onClick={(e) => e.stopPropagation()}
+      {open &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-[5002] bg-[#171717]/30 backdrop-blur-[2px] flex justify-end"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Account menu"
+            onClick={() => setOpen(false)}
           >
-            <div>
-              <div className="p-4 border-b border-[#d9d6d0] flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-9 h-9 rounded-full bg-[#171717] flex items-center justify-center font-mono text-[12px] font-medium text-white shrink-0">
-                    {initials}
+            <aside
+              className="w-[280px] h-full bg-[#f8f7f3] border-l border-[#d9d6d0] flex flex-col justify-between shadow-2xl"
+              style={{ fontFamily: "'Onest', 'IBM Plex Sans', sans-serif" }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div>
+                <div className="p-4 border-b border-[#d9d6d0] flex items-center justify-between gap-3">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-9 h-9 rounded-full bg-[#171717] flex items-center justify-center font-mono text-[12px] font-medium text-white shrink-0">
+                      {initials}
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-[14px] font-semibold text-[#171717] truncate">
+                        {user?.name || "Student"}
+                      </p>
+                      <p className="text-[12px] text-[#74716c] truncate">
+                        {user?.email || "Signed in"}
+                      </p>
+                    </div>
                   </div>
-                  <div className="min-w-0">
-                    <p className="text-[14px] font-semibold text-[#171717] truncate">
-                      {user?.name || "Student"}
-                    </p>
-                    <p className="text-[12px] text-[#74716c] truncate">
-                      {user?.email || "Signed in"}
-                    </p>
+                  <button
+                    onClick={() => setOpen(false)}
+                    aria-label="Close sidebar"
+                    className="p-1.5 rounded-full text-[#74716c] hover:text-[#171717] hover:bg-black/5 transition-colors duration-150"
+                  >
+                    <X className="w-4 h-4 stroke-[1.6]" />
+                  </button>
+                </div>
+
+                <div className="p-4">
+                  <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#74716c] px-2.5 mb-2">
+                    Account
+                  </p>
+                  <div className="space-y-1">
+                    {primaryLinks.map(({ label, icon: Icon, path }) => (
+                      <button
+                        key={path}
+                        onClick={() => go(path)}
+                        className="w-full h-10 flex items-center justify-between gap-2 px-2.5 rounded-xl text-left text-[14px] text-[#171717] hover:bg-white hover:shadow-xs transition-all duration-150"
+                      >
+                        <span className="flex items-center gap-2.5">
+                          <Icon className="w-4 h-4 stroke-[1.6] text-[#ff7a2f]" />
+                          {label}
+                        </span>
+                        <ChevronRight className="w-4 h-4 stroke-[1.5] text-[#74716c]" />
+                      </button>
+                    ))}
+                  </div>
+
+                  <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#74716c] px-2.5 mt-6 mb-2">
+                    Information
+                  </p>
+                  <div className="space-y-1">
+                    {secondaryLinks.map(({ label, icon: Icon, path }) => (
+                      <button
+                        key={path}
+                        onClick={() => go(path)}
+                        className="w-full h-10 flex items-center justify-between gap-2 px-2.5 rounded-xl text-left text-[14px] text-[#171717] hover:bg-white hover:shadow-xs transition-all duration-150"
+                      >
+                        <span className="flex items-center gap-2.5">
+                          <Icon className="w-4 h-4 stroke-[1.6] text-[#74716c]" />
+                          {label}
+                        </span>
+                        <ChevronRight className="w-4 h-4 stroke-[1.5] text-[#74716c]" />
+                      </button>
+                    ))}
                   </div>
                 </div>
+              </div>
+
+              <div className="p-4 border-t border-[#d9d6d0]">
                 <button
-                  onClick={() => setOpen(false)}
-                  aria-label="Close sidebar"
-                  className="p-1.5 rounded-full text-[#74716c] hover:text-[#171717] hover:bg-black/5 transition-colors duration-150"
+                  onClick={handleLogout}
+                  className="w-full h-10 flex items-center justify-center gap-2 rounded-full bg-white hover:bg-[#fff5f5] border border-[#d9d6d0] text-[#dc2626] text-[13px] font-medium transition-colors duration-150"
                 >
-                  <X className="w-4 h-4 stroke-[1.6]" />
+                  <LogOut className="w-4 h-4 stroke-[1.6]" />
+                  Sign out
                 </button>
               </div>
-
-              <div className="p-4">
-                <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#74716c] px-2.5 mb-2">
-                  Account
-                </p>
-                <div className="space-y-1">
-                  {primaryLinks.map(({ label, icon: Icon, path }) => (
-                    <button
-                      key={path}
-                      onClick={() => go(path)}
-                      className="w-full h-10 flex items-center justify-between gap-2 px-2.5 rounded-xl text-left text-[14px] text-[#171717] hover:bg-white hover:shadow-xs transition-all duration-150"
-                    >
-                      <span className="flex items-center gap-2.5">
-                        <Icon className="w-4 h-4 stroke-[1.6] text-[#ff7a2f]" />
-                        {label}
-                      </span>
-                      <ChevronRight className="w-4 h-4 stroke-[1.5] text-[#74716c]" />
-                    </button>
-                  ))}
-                </div>
-
-                <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#74716c] px-2.5 mt-6 mb-2">
-                  Information
-                </p>
-                <div className="space-y-1">
-                  {secondaryLinks.map(({ label, icon: Icon, path }) => (
-                    <button
-                      key={path}
-                      onClick={() => go(path)}
-                      className="w-full h-10 flex items-center justify-between gap-2 px-2.5 rounded-xl text-left text-[14px] text-[#171717] hover:bg-white hover:shadow-xs transition-all duration-150"
-                    >
-                      <span className="flex items-center gap-2.5">
-                        <Icon className="w-4 h-4 stroke-[1.6] text-[#74716c]" />
-                        {label}
-                      </span>
-                      <ChevronRight className="w-4 h-4 stroke-[1.5] text-[#74716c]" />
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div className="p-4 border-t border-[#d9d6d0]">
-              <button
-                onClick={handleLogout}
-                className="w-full h-10 flex items-center justify-center gap-2 rounded-full bg-white hover:bg-[#fff5f5] border border-[#d9d6d0] text-[#dc2626] text-[13px] font-medium transition-colors duration-150"
-              >
-                <LogOut className="w-4 h-4 stroke-[1.6]" />
-                Sign out
-              </button>
-            </div>
-          </aside>
-        </div>
-      )}
+            </aside>
+          </div>,
+          document.body
+        )}
     </>
   );
 }

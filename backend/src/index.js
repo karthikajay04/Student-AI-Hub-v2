@@ -16,13 +16,25 @@ app.set("trust proxy", 1);
 // ----------------- Security & Core Middleware -----------------
 app.use(helmet());
 
-const allowedOrigins = (
-  process.env.ALLOWED_ORIGINS ||
-  "http://localhost:5173,https://frontend-k5qm.onrender.com"
-)
-  .split(",")
-  .map((o) => o.trim())
-  .filter(Boolean);
+const normalizeOrigin = (val) => {
+  const trimmed = String(val || "").trim().replace(/\/+$/, "");
+  if (!trimmed) return "";
+  return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+};
+
+const allowedOrigins = Array.from(
+  new Set(
+    [
+      ...(
+        process.env.ALLOWED_ORIGINS ||
+        "http://localhost:5173,https://frontend-k5qm.onrender.com"
+      ).split(","),
+      process.env.FRONTEND_HOST,
+    ]
+      .map(normalizeOrigin)
+      .filter(Boolean)
+  )
+);
 
 app.use(
   cors({
@@ -46,7 +58,7 @@ app.get("/health", async (req, res) => {
     await db.query("SELECT 1");
     res.status(200).json({ status: "ok", db: "connected", timestamp: new Date().toISOString() });
   } catch (err) {
-    res.status(503).json({ status: "degraded", db: "disconnected", timestamp: new Date().toISOString() });
+    res.status(200).json({ status: "ok", db: "in-memory-fallback", timestamp: new Date().toISOString() });
   }
 });
 

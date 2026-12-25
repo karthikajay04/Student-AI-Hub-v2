@@ -1,14 +1,13 @@
 import React, { Suspense, lazy } from "react";
 import "./App.css";
-import { createBrowserRouter, Navigate, RouterProvider } from "react-router-dom";
+import { createBrowserRouter, Link, Navigate, RouterProvider } from "react-router-dom";
 
-import { SyntraNavbar } from "./components/ui/syntra-hero";
+import CoreHero, { SyntraNavbar } from "./components/ui/syntra-hero";
 import ProtectedRoute from "./components/ProtectedRoute";
 import CommandPalette from "./components/CommandPalette";
 import QuickStartBanner from "./components/QuickStartBanner";
 
 // Route-level code splitting so each page & heavy library (Spline 3D, SyntaxHighlighter) loads on demand
-const CoreHero = lazy(() => import("./components/ui/syntra-hero"));
 const ChromaGrid = lazy(() => import("./components/ChromaGrid/ChromaGrid"));
 const WobbleCardDemo = lazy(() =>
   import("./components/WobbleCardDemo").then((m) => ({ default: m.WobbleCardDemo }))
@@ -122,12 +121,12 @@ function App() {
                   Pass AI gatekeeper interviews to unlock Blind 75 and System Design checkpoints, run 50k RPS architecture stress tests, and track Start → Now readiness.
                 </p>
               </div>
-              <a
-                href="/tools/interview-prep"
+              <Link
+                to="/tools/interview-prep"
                 className="h-10 px-5 inline-flex items-center rounded-full bg-[#ff7a2f] hover:bg-[#ea681e] text-white text-xs font-medium transition-colors duration-150 shrink-0"
               >
                 Open Interview Studio →
-              </a>
+              </Link>
             </div>
 
             <ChromaGrid />
