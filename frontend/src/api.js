@@ -7,7 +7,9 @@ const rawApiUrl = (import.meta.env.VITE_API_URL || "http://localhost:5001")
 
 export const API_BASE_URL = /^https?:\/\//i.test(rawApiUrl)
   ? rawApiUrl
-  : `https://${rawApiUrl}`;
+  : rawApiUrl.includes(".")
+  ? `https://${rawApiUrl}`
+  : `https://${rawApiUrl}.onrender.com`;
 
 export function getAuthToken() {
   return useAuth.getState().token || localStorage.getItem("token") || null;

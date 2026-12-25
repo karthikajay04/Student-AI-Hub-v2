@@ -14,10 +14,7 @@ services:
       - key: JWT_SECRET
         generateValue: true
       - key: FRONTEND_HOST
-        fromService:
-          type: web
-          name: student-ai-hub-frontend
-          property: host
+        value: https://student-ai-hub-frontend.onrender.com
       - key: ALLOWED_ORIGINS
         sync: false
       - key: DATABASE_URL
@@ -50,7 +47,4 @@ services:
         destination: /index.html
     envVars:
       - key: VITE_API_URL
-        fromService:
-          type: web
-          name: student-ai-hub-backend
-          property: host
+        value: https://student-ai-hub-backend.onrender.com

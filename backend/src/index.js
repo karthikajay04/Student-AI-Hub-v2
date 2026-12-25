@@ -19,7 +19,8 @@ app.use(helmet());
 const normalizeOrigin = (val) => {
   const trimmed = String(val || "").trim().replace(/\/+$/, "");
   if (!trimmed) return "";
-  return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  return trimmed.includes(".") ? `https://${trimmed}` : `https://${trimmed}.onrender.com`;
 };
 
 const allowedOrigins = Array.from(
