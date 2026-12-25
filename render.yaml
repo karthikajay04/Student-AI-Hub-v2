@@ -22,7 +22,7 @@ services:
       - key: OPENROUTER_API_KEY
         sync: false
       - key: OPENROUTER_MODEL
-        value: meta/muse-ember-1.1:free
+        value: openrouter/free
       - key: GEMINI_API_KEY
         sync: false
       - key: GOOGLE_CLIENT_ID

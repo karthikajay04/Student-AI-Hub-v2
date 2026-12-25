@@ -3,9 +3,9 @@ const OPENROUTER_CHAT_URL = "https://openrouter.ai/api/v1/chat/completions";
 const OPENROUTER_DECISIONS_URL = "https://openrouter.ai/api/v1/decisions";
 
 const OPENROUTER_MODELS = {
-  openrouter: process.env.OPENROUTER_MODEL || "meta/muse-ember-1.1:free",
-  nemotron: process.env.OPENROUTER_NEMOTRON_MODEL || "nvidia/nemotron-3.5-super-vl:free",
-  gemma4: process.env.OPENROUTER_GEMMA4_MODEL || "google/gemma-4-26b-a4b-it:free",
+  openrouter: process.env.OPENROUTER_MODEL || "openrouter/free",
+  nemotron: process.env.OPENROUTER_NEMOTRON_MODEL || "nvidia/nemotron-3.5-lightning:free",
+  gemma4: process.env.OPENROUTER_GEMMA4_MODEL || "google/gemma-4-31b-it:free",
   decider: process.env.OPENROUTER_DECIDER_MODEL || "perplexity/pplx-decider-v1.3:free",
 };
 
